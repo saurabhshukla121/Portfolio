@@ -2,28 +2,33 @@ import React, { useRef, useState, useEffect } from 'react';
 import { useFrame, useThree } from '@react-three/fiber';
 import * as THREE from 'three';
 import { AvatarModel } from './AvatarModel';
+import { GlitchEffect, type GlitchEffectRef } from './GlitchEffect';
 
-// Tunable Physics Constants
 const LINEAR_DAMPING = 0.985;
 const ANGULAR_DAMPING = 0.95;
 const BOUNCE_ENERGY_LOSS = 0.8;
-const IDLE_SPIN_SPEED = (Math.PI * 2) / 15; // 15s per rotation
+const IDLE_SPIN_SPEED = (Math.PI * 2) / 15;
 const TAP_THRESHOLD_MS = 200;
 const TAP_DIST_THRESHOLD = 10;
-const TAP_SPIN_IMPULSE = 15.0; // radians per second
-const MODEL_RADIUS = 1.6; // approximate bounding sphere radius for collision
+const TAP_SPIN_IMPULSE = 15.0;
+const MODEL_RADIUS = 1.6;
+const INACTIVITY_TIMEOUT = 15000; // 15 seconds
 
 export function PhysicsScene() {
   const { viewport, size } = useThree();
   const modelRef = useRef<THREE.Group>(null);
+  const glitchRef = useRef<GlitchEffectRef>(null);
   
   const state = useRef({
-    status: 'idle' as 'idle' | 'dragging' | 'drifting',
-    position: new THREE.Vector3(viewport.width / 4, -2.0, 0), // Start offset to the right
+    status: 'idle' as 'idle' | 'dragging' | 'drifting' | 'returning',
+    position: new THREE.Vector3(viewport.width / 4, -2.0, 0),
     velocity: new THREE.Vector3(0, 0, 0),
     angularVelocity: IDLE_SPIN_SPEED,
     lastPointerPos: { x: 0, y: 0, time: 0 },
     dragStartPos: { x: 0, y: 0, time: 0 },
+    lastInteractionTime: performance.now(),
+    returnStart: 0,
+    returnStartPos: new THREE.Vector3(),
   });
 
   const [hovered, setHovered] = useState(false);
@@ -34,12 +39,18 @@ export function PhysicsScene() {
     return () => { document.body.style.cursor = 'auto'; };
   }, [hovered, dragging]);
 
-  // Immediately apply initial position
   useEffect(() => {
     if (modelRef.current) {
       modelRef.current.position.copy(state.current.position);
     }
   }, []);
+
+  const pingInteraction = () => {
+    state.current.lastInteractionTime = performance.now();
+    if (state.current.status === 'returning') {
+      state.current.status = 'idle'; // Cancel return if interacted
+    }
+  };
 
   const handlePointerDown = (e: any) => {
     e.stopPropagation();
@@ -49,6 +60,7 @@ export function PhysicsScene() {
     const now = performance.now();
     state.current.lastPointerPos = { x: e.clientX, y: e.clientY, time: now };
     state.current.dragStartPos = { x: e.clientX, y: e.clientY, time: now };
+    pingInteraction();
     setDragging(true);
   };
 
@@ -58,15 +70,20 @@ export function PhysicsScene() {
       const now = performance.now();
       const dx = e.clientX - state.current.lastPointerPos.x;
       const dy = e.clientY - state.current.lastPointerPos.y;
-      
       const dt = Math.max((now - state.current.lastPointerPos.time) / 1000, 0.001);
 
-      // Map screen pixel deltas to 3D viewport units
       const worldDx = (dx / size.width) * viewport.width;
       const worldDy = -(dy / size.height) * viewport.height;
 
       state.current.position.x += worldDx;
       state.current.position.y += worldDy;
+
+      const boundsX = (viewport.width / 2) - MODEL_RADIUS;
+      const boundsYTop = (viewport.height / 2) - (MODEL_RADIUS * 2.5); // Push top wall lower so head doesn't clip
+      const boundsYBottom = -(viewport.height / 2) + (MODEL_RADIUS * 0.5); // Let feet go lower to the bottom edge
+
+      state.current.position.x = Math.max(-boundsX, Math.min(boundsX, state.current.position.x));
+      state.current.position.y = Math.max(boundsYBottom, Math.min(boundsYTop, state.current.position.y));
 
       if (modelRef.current) {
         modelRef.current.position.copy(state.current.position);
@@ -75,11 +92,11 @@ export function PhysicsScene() {
       const instVx = worldDx / dt;
       const instVy = worldDy / dt;
 
-      // Track velocity for release momentum (low-pass filter)
       state.current.velocity.x = state.current.velocity.x * 0.5 + instVx * 0.5;
       state.current.velocity.y = state.current.velocity.y * 0.5 + instVy * 0.5;
 
       state.current.lastPointerPos = { x: e.clientX, y: e.clientY, time: now };
+      pingInteraction();
     }
   };
 
@@ -94,16 +111,35 @@ export function PhysicsScene() {
       const timeElapsed = now - state.current.dragStartPos.time;
 
       if (dist < TAP_DIST_THRESHOLD && timeElapsed < TAP_THRESHOLD_MS) {
-        // Tap detected! Apply spin impulse
         state.current.angularVelocity = TAP_SPIN_IMPULSE;
-        state.current.velocity.set(0, 0, 0); // No linear drift for taps
+        state.current.velocity.set(0, 0, 0);
       }
 
       state.current.status = 'drifting';
+      pingInteraction();
     }
   };
 
-  useFrame((_, delta) => {
+  const checkTextOverlap = (worldPos: THREE.Vector3) => {
+    const textEl = document.getElementById('hero-text-container');
+    if (!textEl) return;
+    
+    const rect = textEl.getBoundingClientRect();
+    
+    const ndcX = worldPos.x / (viewport.width / 2);
+    const ndcY = worldPos.y / (viewport.height / 2);
+    
+    const screenX = (ndcX * 0.5 + 0.5) * size.width;
+    const screenY = (-ndcY * 0.5 + 0.5) * size.height;
+
+    // Add a rough screen-space radius (~50px) for overlap padding
+    if (screenX + 50 >= rect.left && screenX - 50 <= rect.right &&
+        screenY + 50 >= rect.top && screenY - 50 <= rect.bottom) {
+      window.dispatchEvent(new CustomEvent('text-glitch'));
+    }
+  };
+
+  useFrame((r3fState, delta) => {
     if (!modelRef.current) return;
     const s = state.current;
     const m = modelRef.current;
@@ -111,7 +147,6 @@ export function PhysicsScene() {
     // Apply Angular Velocity
     m.rotation.y += s.angularVelocity * delta;
     
-    // Angular Damping
     if (s.angularVelocity > IDLE_SPIN_SPEED) {
       const aDecay = Math.pow(ANGULAR_DAMPING, delta * 60);
       s.angularVelocity *= aDecay;
@@ -120,38 +155,70 @@ export function PhysicsScene() {
       }
     }
 
-    // Apply Linear Physics if drifting
+    if (s.status === 'idle' || s.status === 'drifting') {
+      const now = performance.now();
+      if (now - s.lastInteractionTime > INACTIVITY_TIMEOUT) {
+        s.status = 'returning';
+        s.returnStart = r3fState.clock.elapsedTime;
+        s.returnStartPos.copy(s.position);
+        glitchRef.current?.triggerGlitch(1500, 'heavy');
+      }
+    }
+
     if (s.status === 'drifting') {
-      // Integration
       s.position.x += s.velocity.x * delta;
       s.position.y += s.velocity.y * delta;
 
-      // Linear Damping
       const lDecay = Math.pow(LINEAR_DAMPING, delta * 60);
       s.velocity.x *= lDecay;
       s.velocity.y *= lDecay;
 
-      // Bounce Collisions against Viewport Bounds
       const boundsX = (viewport.width / 2) - MODEL_RADIUS;
-      const boundsY = (viewport.height / 2) - (MODEL_RADIUS + 0.5); // extra padding for bottom/top
+      const boundsYTop = (viewport.height / 2) - (MODEL_RADIUS * 2.5);
+      const boundsYBottom = -(viewport.height / 2) + (MODEL_RADIUS * 0.5);
 
+      let bounced = false;
       if (s.position.x > boundsX) {
         s.position.x = boundsX;
         s.velocity.x *= -BOUNCE_ENERGY_LOSS;
+        bounced = true;
       } else if (s.position.x < -boundsX) {
         s.position.x = -boundsX;
         s.velocity.x *= -BOUNCE_ENERGY_LOSS;
+        bounced = true;
       }
 
-      if (s.position.y > boundsY) {
-        s.position.y = boundsY;
+      if (s.position.y > boundsYTop) {
+        s.position.y = boundsYTop;
         s.velocity.y *= -BOUNCE_ENERGY_LOSS;
-      } else if (s.position.y < -boundsY) {
-        s.position.y = -boundsY;
+        bounced = true;
+      } else if (s.position.y < boundsYBottom) {
+        s.position.y = boundsYBottom;
         s.velocity.y *= -BOUNCE_ENERGY_LOSS;
+        bounced = true;
+      }
+
+      if (bounced) {
+        glitchRef.current?.triggerGlitch(300, 'light');
       }
 
       m.position.copy(s.position);
+      checkTextOverlap(s.position);
+    } else if (s.status === 'returning') {
+      const elapsed = r3fState.clock.elapsedTime - s.returnStart;
+      const t = Math.min(elapsed / 1.5, 1.0); // 1.5 second teleport sequence
+      
+      const targetPos = new THREE.Vector3(viewport.width / 4, -2.0, 0);
+      s.position.lerpVectors(s.returnStartPos, targetPos, Math.pow(t, 3)); // ease-in cubic
+      
+      m.position.copy(s.position);
+      s.velocity.set(0,0,0);
+      s.angularVelocity = IDLE_SPIN_SPEED;
+
+      if (t >= 1.0) {
+        s.status = 'idle';
+        s.lastInteractionTime = performance.now(); // reset timer
+      }
     }
   });
 
@@ -165,6 +232,7 @@ export function PhysicsScene() {
       onPointerOut={() => setHovered(false)}
     >
       <AvatarModel ref={modelRef} url="/model.glb" scale={4.0} />
+      <GlitchEffect ref={glitchRef} />
     </group>
   );
 }

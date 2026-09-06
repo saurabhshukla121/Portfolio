@@ -4,19 +4,20 @@ import HeroAvatar from '../components/HeroAvatar';
 import GlowCard from '../components/TiltCard';
 import SkillsGrid from '../components/SkillsGrid';
 import LeetCodeStats from '../components/LeetCodeStats';
+import TextDisintegration from '../components/TextDisintegration';
 ---
 
 <Layout title="Developer Portfolio">
 	
 	<!-- Hero Section -->
-	<section id="hero" class="w-[100vw] relative left-[calc(50%-50vw)] min-h-[600px] flex items-center justify-center py-20 overflow-hidden">
+	<section id="hero" class="w-[100vw] relative left-[calc(50%-50vw)] h-screen min-h-[600px] flex items-center justify-center py-20 overflow-hidden">
 		<!-- Background Ambient Glows -->
 		<div aria-hidden="true" class="absolute top-1/2 left-1/4 w-96 h-96 bg-neon-cyan/20 rounded-full blur-[100px] -translate-y-1/2 pointer-events-none mix-blend-screen"></div>
 		<div aria-hidden="true" class="absolute top-1/2 right-1/4 w-96 h-96 bg-neon-purple/20 rounded-full blur-[100px] -translate-y-1/2 pointer-events-none mix-blend-screen"></div>
 
 		<div class="container mx-auto px-4 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center relative z-10 pointer-events-none">
-			<!-- Left Half: Text Content (Server-Side Rendered instantly) -->
-			<div class="space-y-6 text-center lg:text-left z-20 pointer-events-auto">
+			<!-- Left Half: Text Content (Server-Side Rendered instantly, wrapped in React Island for effects) -->
+			<TextDisintegration client:load>
 				<h1 class="text-5xl lg:text-7xl font-extrabold tracking-tight">
 					Hi, I'm <span class="neon-text-cyan inline-block">Saurabh</span>
 				</h1>
@@ -31,10 +32,10 @@ import LeetCodeStats from '../components/LeetCodeStats';
 						Contact
 					</a>
 				</div>
-			</div>
+			</TextDisintegration>
 
 			<!-- Right Half Placeholder to maintain grid spacing for text -->
-			<div class="hidden lg:block w-full h-[600px] pointer-events-none"></div>
+			<div class="hidden lg:block w-full h-[calc(100vh-160px)] min-h-[600px] pointer-events-none"></div>
 		</div>
 
 		<!-- 3D Avatar (Lazy loaded React Island, full width bounds) -->

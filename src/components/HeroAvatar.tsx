@@ -9,11 +9,14 @@ import { PhysicsScene } from './PhysicsScene';
  * Current Limitations:
  * - Desktop-optimized (touch events map to pointer, but sensitivity might need tuning for mobile)
  * - Model uses basic bouncing boundary physics in 3D screen space (no 3D colliders)
+ * Completed Features:
+ * - Glitch post-processing effects on bounds collision
+ * - Text disintegration / UI interactions via event dispatch
+ * - Return-to-base reset functionality after 15s inactivity
  * 
- * Pending Features (Prompt 2):
- * - Glitch post-processing effects
- * - Text disintegration / UI interactions
- * - Return-to-base reset functionality
+ * Pending Features:
+ * - Physics objects (planets/orbitals)
+ * - Orbit controls / camera manipulation
  */
 
 function Loader() {
