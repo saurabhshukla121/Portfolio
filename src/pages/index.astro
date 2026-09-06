@@ -1,6 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import HeroInteractive from '../components/HeroInteractive';
+import HeroAvatar from '../components/HeroAvatar';
 import GlowCard from '../components/TiltCard';
 import SkillsGrid from '../components/SkillsGrid';
 import LeetCodeStats from '../components/LeetCodeStats';
@@ -8,9 +8,36 @@ import LeetCodeStats from '../components/LeetCodeStats';
 
 <Layout title="Developer Portfolio">
 	
-	<!-- Hero Section (Highly Interactive) -->
-	<section id="hero" class="w-full">
-		<HeroInteractive client:load />
+	<!-- Hero Section -->
+	<section id="hero" class="w-full relative min-h-[600px] flex items-center justify-center py-20 overflow-hidden">
+		<!-- Background Ambient Glows -->
+		<div aria-hidden="true" class="absolute top-1/2 left-1/4 w-96 h-96 bg-neon-cyan/20 rounded-full blur-[100px] -translate-y-1/2 pointer-events-none mix-blend-screen"></div>
+		<div aria-hidden="true" class="absolute top-1/2 right-1/4 w-96 h-96 bg-neon-purple/20 rounded-full blur-[100px] -translate-y-1/2 pointer-events-none mix-blend-screen"></div>
+
+		<div class="container mx-auto px-4 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center relative z-10">
+			<!-- Left Half: Text Content (Server-Side Rendered instantly) -->
+			<div class="space-y-6 text-center lg:text-left z-20">
+				<h1 class="text-5xl lg:text-7xl font-extrabold tracking-tight">
+					Hi, I'm <span class="neon-text-cyan inline-block">Saurabh</span>
+				</h1>
+				<p class="text-xl lg:text-2xl text-slate-400 font-mono">
+					Crafting digital experiences at the intersection of design and engineering.
+				</p>
+				<div class="pt-4 flex items-center justify-center lg:justify-start gap-4">
+					<a href="#projects" class="bg-neon-cyan text-dark-slate px-8 py-3 rounded-md font-bold uppercase tracking-wider hover:bg-cyan-300 transition-colors shadow-[0_0_20px_rgba(0,243,255,0.4)]">
+						View Work
+					</a>
+					<a href="#contact" class="border border-slate-600 px-8 py-3 rounded-md font-bold uppercase tracking-wider hover:border-neon-purple hover:text-neon-purple transition-colors">
+						Contact
+					</a>
+				</div>
+			</div>
+
+			<!-- Right Half: 3D Avatar (Lazy loaded React Island) -->
+			<div class="relative w-full h-[600px] lg:h-[750px] flex items-center justify-center lg:ml-auto lg:mr-0 lg:-my-20">
+				<HeroAvatar client:only="react" />
+			</div>
+		</div>
 	</section>
 
 	<!-- Core Content (Stacked) -->
