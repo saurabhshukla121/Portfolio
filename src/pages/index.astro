@@ -1,0 +1,131 @@
+---
+import Layout from '../layouts/Layout.astro';
+import HeroInteractive from '../components/HeroInteractive';
+import GlowCard from '../components/TiltCard';
+import SkillsGrid from '../components/SkillsGrid';
+import LeetCodeStats from '../components/LeetCodeStats';
+---
+
+<Layout title="Developer Portfolio">
+	
+	<!-- Hero Section (Highly Interactive) -->
+	<section id="hero" class="w-full">
+		<HeroInteractive client:load />
+	</section>
+
+	<!-- Core Content (Stacked) -->
+	
+	<!-- About Me (Highly Interactive) -->
+	<section id="about" class="w-full">
+		<GlowCard glowColor="cyan" client:visible>
+			<h2 class="text-4xl font-bold mb-6 neon-text-cyan">About Me</h2>
+			<div class="space-y-4 text-lg text-slate-300 leading-relaxed font-sans">
+				<p>
+					I am a passionate <strong class="text-white">Full-Stack Developer</strong> with 3&nbsp;years of professional experience building scalable web applications.
+					My focus lies in crafting highly interactive, performant, and beautifully designed user interfaces backed by robust backend systems.
+				</p>
+				<p>
+					When I&rsquo;m not coding, I&rsquo;m exploring the latest frontend frameworks, solving algorithmic puzzles, or designing gamified experiences.
+				</p>
+			</div>
+		</GlowCard>
+	</section>
+
+	<!-- Skills (Highly Interactive) -->
+	<section id="skills" class="w-full">
+		<div class="mb-8">
+			<h2 class="text-4xl font-bold neon-text-purple">Tech Stack</h2>
+		</div>
+		<SkillsGrid client:visible />
+	</section>
+
+	<!-- Experience (Static) -->
+	<section id="experience" class="w-full">
+		<div class="glass-card p-12 w-full">
+			<h2 class="text-4xl font-bold mb-8">Experience</h2>
+			<div class="relative border-l-2 border-slate-700 ml-4 pl-8 space-y-12">
+				
+				<div class="relative">
+					<div class="absolute -left-[41px] top-1 h-5 w-5 rounded-full bg-neon-cyan shadow-[0_0_10px_#00f3ff]"></div>
+					<h3 class="text-2xl font-bold text-white">Full-Stack Engineer</h3>
+					<span class="text-neon-cyan font-mono text-sm block mb-4">Tech Corp • 2024 - Present</span>
+					<p class="text-slate-400">Leading the development of highly scalable Next.js applications and optimizing PostgreSQL databases for enterprise clients. Mentoring junior developers and introducing gamified UI elements to internal tools.</p>
+				</div>
+				
+				<div class="relative">
+					<div class="absolute -left-[41px] top-1 h-5 w-5 rounded-full bg-slate-700 border-2 border-neon-purple"></div>
+					<h3 class="text-2xl font-bold text-white">Frontend Developer</h3>
+					<span class="text-neon-purple font-mono text-sm block mb-4">Web Solutions • 2022 - 2024</span>
+					<p class="text-slate-400">Built responsive Single Page Applications using React and Tailwind CSS. Integrated RESTful APIs and improved overall page load speeds by 40%.</p>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<!-- Stats & Projects (Dashboard Layout) -->
+	<div class="grid grid-cols-1 xl:grid-cols-2 gap-12 w-full">
+		
+		<!-- Projects (Interactive) -->
+		<section id="projects" class="w-full flex flex-col gap-6">
+			<h2 class="text-4xl font-bold">Featured Projects</h2>
+			
+			<GlowCard glowColor="purple" client:visible>
+				<h3 class="text-2xl font-bold text-white mb-2">E-Commerce Platform</h3>
+				<p class="text-slate-400 mb-4">A high-performance storefront built with Astro and React Islands.</p>
+				<a href="#" class="text-neon-purple hover:underline font-mono text-sm uppercase">View Code &rarr;</a>
+			</GlowCard>
+
+			<GlowCard glowColor="cyan" client:visible>
+				<h3 class="text-2xl font-bold text-white mb-2">Gamified Task Manager</h3>
+				<p class="text-slate-400 mb-4">A productivity app featuring 3D elements and glowing UI components.</p>
+				<a href="#" class="text-neon-cyan hover:underline font-mono text-sm uppercase">View Code &rarr;</a>
+			</GlowCard>
+		</section>
+
+		<!-- Stats -->
+		<section id="stats" class="w-full flex flex-col gap-6">
+			<h2 class="text-4xl font-bold neon-text-cyan">Coding Stats</h2>
+			
+			<div class="glass-card neon-border-cyan p-8 w-full">
+				<h3 class="text-xl font-bold mb-6 text-white text-center uppercase tracking-wider">LeetCode Progress</h3>
+				<LeetCodeStats client:visible />
+			</div>
+
+			<div class="glass-card neon-border-purple p-8 w-full flex flex-col items-center justify-center">
+				<h3 class="text-xl font-bold mb-4 text-white uppercase tracking-wider">GitHub Activity</h3>
+				<div class="w-full h-32 flex items-center justify-center bg-slate-900/50 rounded-lg border border-slate-700/50 overflow-hidden relative">
+					{/* Placeholder for actual Github Heatmap */}
+					<div class="absolute inset-0 bg-[url('https://ghchart.rshah.org/00ff66/your-github-username')] bg-center bg-no-repeat bg-contain opacity-70 filter hue-rotate-15"></div>
+					<p class="font-mono text-slate-500 z-10 bg-dark-slate/80 px-4 py-2 rounded">ghchart heatmap here</p>
+				</div>
+			</div>
+		</section>
+	</div>
+
+	<!-- Contact Form & Footer -->
+	<section id="contact" class="w-full mt-12 mb-24">
+		<div class="glass-card p-12 max-w-3xl mx-auto text-center">
+			<h2 class="text-4xl font-bold mb-6">Let&rsquo;s Connect</h2>
+			<p class="text-slate-400 mb-8">Currently open for new opportunities. Send me a message!</p>
+			
+			<form class="flex flex-col gap-4 text-left">
+				<div>
+					<label for="contact-name" class="block font-mono text-sm text-neon-cyan mb-2">Name</label>
+					<input id="contact-name" type="text" name="name" autocomplete="name" class="w-full bg-slate-900/50 border border-slate-700 rounded-lg p-3 text-white focus-visible:border-neon-cyan transition-[border-color] duration-200" placeholder="e.g. Jane Doe&hellip;" />
+				</div>
+				<div>
+					<label for="contact-email" class="block font-mono text-sm text-neon-purple mb-2">Email</label>
+					<input id="contact-email" type="email" name="email" autocomplete="email" spellcheck="false" class="w-full bg-slate-900/50 border border-slate-700 rounded-lg p-3 text-white focus-visible:border-neon-purple transition-[border-color] duration-200" placeholder="e.g. jane@example.com&hellip;" />
+				</div>
+				<div>
+					<label for="contact-message" class="block font-mono text-sm text-neon-cyan mb-2">Message</label>
+					<textarea id="contact-message" rows="4" name="message" autocomplete="off" class="w-full bg-slate-900/50 border border-slate-700 rounded-lg p-3 text-white focus-visible:border-neon-cyan transition-[border-color] duration-200" placeholder="Tell me about your project&hellip;"></textarea>
+				</div>
+				<button type="submit" class="mt-4 bg-transparent border-2 border-neon-cyan text-neon-cyan font-bold uppercase tracking-widest py-4 rounded-lg hover:bg-neon-cyan hover:text-dark-slate transition-[background-color,color] duration-300 shadow-[0_0_15px_rgba(0,243,255,0.3)]">
+					Send Transmission
+				</button>
+			</form>
+		</div>
+	</section>
+
+</Layout>

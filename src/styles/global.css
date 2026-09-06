@@ -1,0 +1,77 @@
+@import "tailwindcss";
+
+@theme {
+  --color-neon-cyan: #00f3ff;
+  --color-neon-purple: #b500ff;
+  --color-dark-slate: #0b0f19;
+  --color-glass: rgba(255, 255, 255, 0.03);
+  --color-glass-border: rgba(255, 255, 255, 0.08);
+  --font-sans: 'Inter', sans-serif;
+  --font-mono: 'Fira Code', monospace;
+}
+
+@layer utilities {
+  .glass-card {
+    background-color: var(--color-glass);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--color-glass-border);
+    border-radius: 1.5rem;
+  }
+  .neon-border-cyan {
+    border: 1px solid var(--color-neon-cyan);
+    box-shadow: 0 0 15px rgba(0, 243, 255, 0.3), inset 0 0 10px rgba(0, 243, 255, 0.1);
+  }
+  .neon-border-purple {
+    border: 1px solid var(--color-neon-purple);
+    box-shadow: 0 0 15px rgba(181, 0, 255, 0.3), inset 0 0 10px rgba(181, 0, 255, 0.1);
+  }
+  .neon-text-cyan {
+    color: var(--color-neon-cyan);
+    text-shadow: 0 0 10px rgba(0, 243, 255, 0.6);
+  }
+  .neon-text-purple {
+    color: var(--color-neon-purple);
+    text-shadow: 0 0 10px rgba(181, 0, 255, 0.6);
+  }
+}
+
+body {
+  background-color: var(--color-dark-slate);
+  color: #e2e8f0;
+}
+
+/* Typography: balanced headings prevent widows */
+h1, h2, h3 {
+  text-wrap: balance;
+}
+
+/* Typography: tabular numbers for stats/comparisons */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Focus: visible ring on interactive elements */
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--color-neon-cyan);
+  outline-offset: 2px;
+  box-shadow: 0 0 12px rgba(0, 243, 255, 0.4);
+}
+
+/* Animation: honor prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateX(-6px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
