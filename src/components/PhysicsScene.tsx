@@ -97,6 +97,7 @@ export function PhysicsScene() {
 
       state.current.lastPointerPos = { x: e.clientX, y: e.clientY, time: now };
       pingInteraction();
+      emitAvatarPosition(state.current.position);
     }
   };
 
@@ -120,23 +121,22 @@ export function PhysicsScene() {
     }
   };
 
-  const checkTextOverlap = (worldPos: THREE.Vector3) => {
-    const textEl = document.getElementById('hero-text-container');
-    if (!textEl) return;
-    
-    const rect = textEl.getBoundingClientRect();
+  const emitAvatarPosition = (worldPos: THREE.Vector3) => {
+    // Offset Y to roughly the center of the avatar's chest (origin is at feet)
+    const centerY = worldPos.y + (MODEL_RADIUS * 1.2);
     
     const ndcX = worldPos.x / (viewport.width / 2);
-    const ndcY = worldPos.y / (viewport.height / 2);
+    const ndcY = centerY / (viewport.height / 2);
     
     const screenX = (ndcX * 0.5 + 0.5) * size.width;
     const screenY = (-ndcY * 0.5 + 0.5) * size.height;
 
-    // Add a rough screen-space radius (~50px) for overlap padding
-    if (screenX + 50 >= rect.left && screenX - 50 <= rect.right &&
-        screenY + 50 >= rect.top && screenY - 50 <= rect.bottom) {
-      window.dispatchEvent(new CustomEvent('text-glitch'));
-    }
+    // Convert MODEL_RADIUS to exact screen pixels for an accurate interaction radius
+    const screenRadius = MODEL_RADIUS * (size.width / viewport.width) * 1.5;
+
+    window.dispatchEvent(new CustomEvent('avatar-position', {
+      detail: { x: screenX, y: screenY, radius: screenRadius }
+    }));
   };
 
   useFrame((r3fState, delta) => {
@@ -203,7 +203,7 @@ export function PhysicsScene() {
       }
 
       m.position.copy(s.position);
-      checkTextOverlap(s.position);
+      emitAvatarPosition(s.position);
     } else if (s.status === 'returning') {
       const elapsed = r3fState.clock.elapsedTime - s.returnStart;
       const t = Math.min(elapsed / 1.5, 1.0); // 1.5 second teleport sequence

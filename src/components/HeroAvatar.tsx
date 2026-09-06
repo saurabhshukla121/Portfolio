@@ -22,7 +22,7 @@ import { PhysicsScene } from './PhysicsScene';
 function Loader() {
   const { progress } = useProgress();
   return (
-    <div className="absolute inset-0 flex flex-col items-center justify-center bg-transparent z-50 pointer-events-none">
+    <div className="absolute inset-0 flex flex-col items-center justify-center bg-transparent z-50 pointer-events-none lg:pl-[50%]">
       <div className="text-neon-cyan font-mono text-sm mb-4">Initializing Holographic Core...</div>
       <div className="w-48 h-1 bg-slate-800 rounded-full overflow-hidden">
         <div 
