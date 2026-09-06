@@ -9,14 +9,14 @@ import LeetCodeStats from '../components/LeetCodeStats';
 <Layout title="Developer Portfolio">
 	
 	<!-- Hero Section -->
-	<section id="hero" class="w-full relative min-h-[600px] flex items-center justify-center py-20 overflow-hidden">
+	<section id="hero" class="w-[100vw] relative left-[calc(50%-50vw)] min-h-[600px] flex items-center justify-center py-20 overflow-hidden">
 		<!-- Background Ambient Glows -->
 		<div aria-hidden="true" class="absolute top-1/2 left-1/4 w-96 h-96 bg-neon-cyan/20 rounded-full blur-[100px] -translate-y-1/2 pointer-events-none mix-blend-screen"></div>
 		<div aria-hidden="true" class="absolute top-1/2 right-1/4 w-96 h-96 bg-neon-purple/20 rounded-full blur-[100px] -translate-y-1/2 pointer-events-none mix-blend-screen"></div>
 
-		<div class="container mx-auto px-4 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center relative z-10">
+		<div class="container mx-auto px-4 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center relative z-10 pointer-events-none">
 			<!-- Left Half: Text Content (Server-Side Rendered instantly) -->
-			<div class="space-y-6 text-center lg:text-left z-20">
+			<div class="space-y-6 text-center lg:text-left z-20 pointer-events-auto">
 				<h1 class="text-5xl lg:text-7xl font-extrabold tracking-tight">
 					Hi, I'm <span class="neon-text-cyan inline-block">Saurabh</span>
 				</h1>
@@ -33,11 +33,12 @@ import LeetCodeStats from '../components/LeetCodeStats';
 				</div>
 			</div>
 
-			<!-- Right Half: 3D Avatar (Lazy loaded React Island) -->
-			<div class="relative w-full h-[600px] lg:h-[750px] flex items-center justify-center lg:ml-auto lg:mr-0 lg:-my-20">
-				<HeroAvatar client:only="react" />
-			</div>
+			<!-- Right Half Placeholder to maintain grid spacing for text -->
+			<div class="hidden lg:block w-full h-[600px] pointer-events-none"></div>
 		</div>
+
+		<!-- 3D Avatar (Lazy loaded React Island, full width bounds) -->
+		<HeroAvatar client:only="react" />
 	</section>
 
 	<!-- Core Content (Stacked) -->
