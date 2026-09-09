@@ -23,6 +23,11 @@ const { title } = Astro.props;
 		<title>{title}</title>
 	</head>
 	<body class="bg-dark-slate text-slate-300 font-sans antialiased selection:bg-slate-200 selection:text-dark-slate overflow-x-hidden min-h-screen relative isolate">
+		<!-- Scroll Progress Bar -->
+		<div class="fixed top-0 left-0 w-full h-1 z-50 pointer-events-none bg-slate-900/50">
+			<div id="scroll-progress-bar" class="h-full bg-amber-500 w-0 transition-[width] duration-75 ease-out shadow-[0_0_10px_rgba(245,158,11,0.5)]"></div>
+		</div>
+
 		<div
 			data-aifx="starfield"
 			data-aifx-colors="#9f0712,#f54927,#e1712b,#2a9689"
@@ -44,5 +49,33 @@ const { title } = Astro.props;
 		</main>
 
 		<script defer src="https://cdn.aidesigner.ai/effects/runtime/v1.js"></script>
+		<script>
+			const updateScrollProgress = () => {
+				const scrollProgress = document.getElementById('scroll-progress-bar');
+				if (!scrollProgress) return;
+				
+				const scrollTop = window.scrollY || document.documentElement.scrollTop;
+				const scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+				
+				// Handle case where page isn't scrollable
+				if (scrollHeight <= 0) {
+					scrollProgress.style.width = '100%';
+					return;
+				}
+				
+				const progress = (scrollTop / scrollHeight) * 100;
+				scrollProgress.style.width = `${progress}%`;
+			};
+
+			// Listen to scroll and resize events
+			window.addEventListener('scroll', updateScrollProgress, { passive: true });
+			window.addEventListener('resize', updateScrollProgress, { passive: true });
+			
+			// Initial calculation on load
+			updateScrollProgress();
+			
+			// Support for Astro view transitions if they are added later
+			document.addEventListener('astro:page-load', updateScrollProgress);
+		</script>
 	</body>
 </html>
