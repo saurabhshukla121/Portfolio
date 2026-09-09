@@ -11,24 +11,24 @@ import TextDisintegration from '../components/TextDisintegration';
 	
 	<!-- Hero Section -->
 	<section id="hero" class="w-[100vw] relative left-[calc(50%-50vw)] h-screen min-h-[600px] flex items-center justify-center py-20 overflow-hidden">
-		<!-- Background Ambient Glows -->
-		<div aria-hidden="true" class="absolute top-1/2 left-1/4 w-96 h-96 bg-neon-cyan/20 rounded-full blur-[100px] -translate-y-1/2 pointer-events-none mix-blend-screen"></div>
-		<div aria-hidden="true" class="absolute top-1/2 right-1/4 w-96 h-96 bg-neon-purple/20 rounded-full blur-[100px] -translate-y-1/2 pointer-events-none mix-blend-screen"></div>
+		<!-- Background Ambient Glows (Muted for dark theme) -->
+		<div aria-hidden="true" class="absolute top-1/2 left-1/4 w-96 h-96 bg-white/5 rounded-full blur-[100px] -translate-y-1/2 pointer-events-none mix-blend-screen"></div>
+		<div aria-hidden="true" class="absolute top-1/2 right-1/4 w-96 h-96 bg-white/5 rounded-full blur-[100px] -translate-y-1/2 pointer-events-none mix-blend-screen"></div>
 
 		<div class="container mx-auto px-4 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center relative z-10 pointer-events-none">
 			<!-- Left Half: Text Content (Server-Side Rendered instantly, wrapped in React Island for effects) -->
 			<TextDisintegration client:load>
-				<h1 class="text-5xl lg:text-7xl font-extrabold tracking-tight">
-					Hi, I'm <span class="neon-text-cyan inline-block">Saurabh</span>
+				<h1 class="text-5xl lg:text-7xl font-extrabold tracking-tight text-white">
+					Hi, I'm <span class="ambient-text-glow inline-block">Saurabh</span>
 				</h1>
 				<p class="text-xl lg:text-2xl text-slate-400 font-mono">
 					Crafting digital experiences at the intersection of design and engineering.
 				</p>
 				<div class="pt-4 flex items-center justify-center lg:justify-start gap-4">
-					<a href="#projects" class="bg-neon-cyan text-dark-slate px-8 py-3 rounded-md font-bold uppercase tracking-wider hover:bg-cyan-300 transition-colors shadow-[0_0_20px_rgba(0,243,255,0.4)]">
+					<a href="mailto:hello@example.com" class="inline-flex items-center justify-center gap-2 bg-white text-dark-slate px-8 py-4 rounded-md font-bold uppercase tracking-wider hover:bg-slate-200 transition-colors shadow-[0_0_20px_rgba(255,255,255,0.2)]">
 						View Work
 					</a>
-					<a href="#contact" class="border border-slate-600 px-8 py-3 rounded-md font-bold uppercase tracking-wider hover:border-neon-purple hover:text-neon-purple transition-colors">
+					<a href="#contact" class="border border-slate-600 px-8 py-3 rounded-md font-bold uppercase tracking-wider hover:border-white hover:text-white transition-colors">
 						Contact
 					</a>
 				</div>
@@ -45,9 +45,9 @@ import TextDisintegration from '../components/TextDisintegration';
 	<!-- Core Content (Stacked) -->
 	
 	<!-- About Me (Highly Interactive) -->
-	<section id="about" class="w-full">
-		<GlowCard glowColor="cyan" client:visible>
-			<h2 class="text-4xl font-bold mb-6 neon-text-cyan">About Me</h2>
+	<section id="contact" class="w-full max-w-2xl mx-auto text-center">
+		<GlowCard glowColor="ambient" client:visible>
+			<h2 class="text-4xl font-bold mb-4 text-white">Let's Connect</h2>
 			<div class="space-y-4 text-lg text-slate-300 leading-relaxed font-sans">
 				<p>
 					I am a passionate <strong class="text-white">Full-Stack Developer</strong> with 3&nbsp;years of professional experience building scalable web applications.
@@ -62,9 +62,7 @@ import TextDisintegration from '../components/TextDisintegration';
 
 	<!-- Skills (Highly Interactive) -->
 	<section id="skills" class="w-full">
-		<div class="mb-8">
-			<h2 class="text-4xl font-bold neon-text-purple">Tech Stack</h2>
-		</div>
+		<h2 class="text-3xl font-bold mb-8 text-center text-white">Core Competencies</h2>
 		<SkillsGrid client:visible />
 	</section>
 
@@ -75,16 +73,16 @@ import TextDisintegration from '../components/TextDisintegration';
 			<div class="relative border-l-2 border-slate-700 ml-4 pl-8 space-y-12">
 				
 				<div class="relative">
-					<div class="absolute -left-[41px] top-1 h-5 w-5 rounded-full bg-neon-cyan shadow-[0_0_10px_#00f3ff]"></div>
+					<div class="absolute -left-[41px] top-1 h-5 w-5 rounded-full bg-slate-300 shadow-[0_0_10px_rgba(255,255,255,0.5)]"></div>
 					<h3 class="text-2xl font-bold text-white">Full-Stack Engineer</h3>
-					<span class="text-neon-cyan font-mono text-sm block mb-4">Tech Corp • 2024 - Present</span>
+					<span class="text-slate-300 font-mono text-sm block mb-4">Tech Corp • 2024 - Present</span>
 					<p class="text-slate-400">Leading the development of highly scalable Next.js applications and optimizing PostgreSQL databases for enterprise clients. Mentoring junior developers and introducing gamified UI elements to internal tools.</p>
 				</div>
 				
 				<div class="relative">
-					<div class="absolute -left-[41px] top-1 h-5 w-5 rounded-full bg-slate-700 border-2 border-neon-purple"></div>
+					<div class="absolute -left-[41px] top-1 h-5 w-5 rounded-full bg-slate-700 border-2 border-slate-400"></div>
 					<h3 class="text-2xl font-bold text-white">Frontend Developer</h3>
-					<span class="text-neon-purple font-mono text-sm block mb-4">Web Solutions • 2022 - 2024</span>
+					<span class="text-slate-400 font-mono text-sm block mb-4">Web Solutions • 2022 - 2024</span>
 					<p class="text-slate-400">Built responsive Single Page Applications using React and Tailwind CSS. Integrated RESTful APIs and improved overall page load speeds by 40%.</p>
 				</div>
 			</div>
@@ -95,32 +93,32 @@ import TextDisintegration from '../components/TextDisintegration';
 	<div class="grid grid-cols-1 xl:grid-cols-2 gap-12 w-full">
 		
 		<!-- Projects (Interactive) -->
-		<section id="projects" class="w-full flex flex-col gap-6">
-			<h2 class="text-4xl font-bold">Featured Projects</h2>
+		<section id="projects" class="w-full flex flex-col gap-12">
+			<h2 class="text-3xl font-bold text-center text-white">Featured Projects</h2>
 			
-			<GlowCard glowColor="purple" client:visible>
+			<GlowCard glowColor="ambient" client:visible>
 				<h3 class="text-2xl font-bold text-white mb-2">E-Commerce Platform</h3>
 				<p class="text-slate-400 mb-4">A high-performance storefront built with Astro and React Islands.</p>
-				<a href="#" class="text-neon-purple hover:underline font-mono text-sm uppercase">View Code &rarr;</a>
+				<a href="#" class="text-slate-300 hover:text-white hover:underline font-mono text-sm uppercase transition-colors">View Code &rarr;</a>
 			</GlowCard>
 
-			<GlowCard glowColor="cyan" client:visible>
+			<GlowCard glowColor="ambient" client:visible>
 				<h3 class="text-2xl font-bold text-white mb-2">Gamified Task Manager</h3>
 				<p class="text-slate-400 mb-4">A productivity app featuring 3D elements and glowing UI components.</p>
-				<a href="#" class="text-neon-cyan hover:underline font-mono text-sm uppercase">View Code &rarr;</a>
+				<a href="#" class="text-slate-300 hover:text-white hover:underline font-mono text-sm uppercase transition-colors">View Code &rarr;</a>
 			</GlowCard>
 		</section>
 
 		<!-- Stats -->
 		<section id="stats" class="w-full flex flex-col gap-6">
-			<h2 class="text-4xl font-bold neon-text-cyan">Coding Stats</h2>
+			<h2 class="text-4xl font-bold text-white">Coding Stats</h2>
 			
-			<div class="glass-card neon-border-cyan p-8 w-full">
+			<div class="glass-card ambient-border-glow p-8 w-full">
 				<h3 class="text-xl font-bold mb-6 text-white text-center uppercase tracking-wider">LeetCode Progress</h3>
 				<LeetCodeStats client:visible />
 			</div>
 
-			<div class="glass-card neon-border-purple p-8 w-full flex flex-col items-center justify-center">
+			<div class="glass-card ambient-border-glow p-8 w-full flex flex-col items-center justify-center">
 				<h3 class="text-xl font-bold mb-4 text-white uppercase tracking-wider">GitHub Activity</h3>
 				<div class="w-full h-32 flex items-center justify-center bg-slate-900/50 rounded-lg border border-slate-700/50 overflow-hidden relative">
 					{/* Placeholder for actual Github Heatmap */}
@@ -139,18 +137,18 @@ import TextDisintegration from '../components/TextDisintegration';
 			
 			<form class="flex flex-col gap-4 text-left">
 				<div>
-					<label for="contact-name" class="block font-mono text-sm text-neon-cyan mb-2">Name</label>
-					<input id="contact-name" type="text" name="name" autocomplete="name" class="w-full bg-slate-900/50 border border-slate-700 rounded-lg p-3 text-white focus-visible:border-neon-cyan transition-[border-color] duration-200" placeholder="e.g. Jane Doe&hellip;" />
+					<label for="contact-name" class="block font-mono text-sm text-slate-300 mb-2">Name</label>
+					<input id="contact-name" type="text" name="name" autocomplete="name" class="w-full bg-slate-900/50 border border-slate-700 rounded-lg p-3 text-white focus-visible:border-slate-300 transition-[border-color] duration-200" placeholder="e.g. Jane Doe&hellip;" />
 				</div>
 				<div>
-					<label for="contact-email" class="block font-mono text-sm text-neon-purple mb-2">Email</label>
-					<input id="contact-email" type="email" name="email" autocomplete="email" spellcheck="false" class="w-full bg-slate-900/50 border border-slate-700 rounded-lg p-3 text-white focus-visible:border-neon-purple transition-[border-color] duration-200" placeholder="e.g. jane@example.com&hellip;" />
+					<label for="contact-email" class="block font-mono text-sm text-slate-300 mb-2">Email</label>
+					<input id="contact-email" type="email" name="email" autocomplete="email" spellcheck="false" class="w-full bg-slate-900/50 border border-slate-700 rounded-lg p-3 text-white focus-visible:border-slate-300 transition-[border-color] duration-200" placeholder="e.g. jane@example.com&hellip;" />
 				</div>
 				<div>
-					<label for="contact-message" class="block font-mono text-sm text-neon-cyan mb-2">Message</label>
-					<textarea id="contact-message" rows="4" name="message" autocomplete="off" class="w-full bg-slate-900/50 border border-slate-700 rounded-lg p-3 text-white focus-visible:border-neon-cyan transition-[border-color] duration-200" placeholder="Tell me about your project&hellip;"></textarea>
+					<label for="contact-message" class="block font-mono text-sm text-slate-300 mb-2">Message</label>
+					<textarea id="contact-message" rows="4" name="message" autocomplete="off" class="w-full bg-slate-900/50 border border-slate-700 rounded-lg p-3 text-white focus-visible:border-slate-300 transition-[border-color] duration-200" placeholder="Tell me about your project&hellip;"></textarea>
 				</div>
-				<button type="submit" class="mt-4 bg-transparent border-2 border-neon-cyan text-neon-cyan font-bold uppercase tracking-widest py-4 rounded-lg hover:bg-neon-cyan hover:text-dark-slate transition-[background-color,color] duration-300 shadow-[0_0_15px_rgba(0,243,255,0.3)]">
+				<button type="submit" class="mt-4 bg-transparent border-2 border-slate-500 text-slate-300 font-bold uppercase tracking-widest py-4 rounded-lg hover:bg-white hover:text-dark-slate transition-[background-color,color] duration-300 shadow-[0_0_15px_rgba(255,255,255,0.1)]">
 					Send Transmission
 				</button>
 			</form>

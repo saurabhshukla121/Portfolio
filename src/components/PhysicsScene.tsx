@@ -214,6 +214,8 @@ export function PhysicsScene() {
       m.position.copy(s.position);
       s.velocity.set(0,0,0);
       s.angularVelocity = IDLE_SPIN_SPEED;
+      
+      emitAvatarPosition(s.position);
 
       if (t >= 1.0) {
         s.status = 'idle';

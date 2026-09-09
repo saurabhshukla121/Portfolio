@@ -27,11 +27,9 @@ export default function GlowCard({ children, className = '', glowColor = 'none' 
     });
   };
 
-  const borderClass = glowColor === 'cyan' 
-    ? 'neon-border-cyan' 
-    : glowColor === 'purple' 
-      ? 'neon-border-purple' 
-      : '';
+  const borderClass = glowColor === 'ambient' 
+    ? 'ambient-border-glow' 
+    : '';
 
   return (
     <div 

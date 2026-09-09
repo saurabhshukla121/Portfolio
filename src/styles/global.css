@@ -1,44 +1,44 @@
 @import "tailwindcss";
 
 @theme {
-  --color-neon-cyan: #00f3ff;
-  --color-neon-purple: #b500ff;
-  --color-dark-slate: #0b0f19;
-  --color-glass: rgba(255, 255, 255, 0.03);
-  --color-glass-border: rgba(255, 255, 255, 0.08);
-  --font-sans: 'Inter', sans-serif;
+  --color-ambient-light: #ffffff;
+  --color-ambient-dark: #1a1a1f;
+  --color-dark-slate: #050508;
+  --color-glass: rgba(10, 10, 12, 0.85); /* Highly opaque dark background for sections */
+  --color-glass-border: rgba(255, 255, 255, 0.08); /* Crisp subtle border */
+  --font-sans: 'Outfit', sans-serif;
   --font-mono: 'Fira Code', monospace;
 }
 
 @layer utilities {
   .glass-card {
     background-color: var(--color-glass);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(32px); /* Keep some blur for when it scrolls over bright stars */
+    -webkit-backdrop-filter: blur(32px);
     border: 1px solid var(--color-glass-border);
     border-radius: 1.5rem;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(255,255,255,0.05);
   }
-  .neon-border-cyan {
-    border: 1px solid var(--color-neon-cyan);
-    box-shadow: 0 0 15px rgba(0, 243, 255, 0.3), inset 0 0 10px rgba(0, 243, 255, 0.1);
+  .ambient-border-glow {
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    box-shadow: 0 0 20px rgba(255, 255, 255, 0.1), inset 0 0 10px rgba(255, 255, 255, 0.05);
   }
-  .neon-border-purple {
-    border: 1px solid var(--color-neon-purple);
-    box-shadow: 0 0 15px rgba(181, 0, 255, 0.3), inset 0 0 10px rgba(181, 0, 255, 0.1);
-  }
-  .neon-text-cyan {
-    color: var(--color-neon-cyan);
-    text-shadow: 0 0 10px rgba(0, 243, 255, 0.6);
-  }
-  .neon-text-purple {
-    color: var(--color-neon-purple);
-    text-shadow: 0 0 10px rgba(181, 0, 255, 0.6);
+  .ambient-text-glow {
+    color: var(--color-ambient-light);
+    text-shadow: 0 0 15px rgba(255, 255, 255, 0.4);
   }
 }
 
 body {
   background-color: var(--color-dark-slate);
   color: #e2e8f0;
+}
+
+/* Hide the AI Designer watermark injected by the starfield runtime script */
+div[data-aifx-wm] {
+  display: none !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
 }
 
 /* Typography: balanced headings prevent widows */

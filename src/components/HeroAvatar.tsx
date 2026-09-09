@@ -23,10 +23,10 @@ function Loader() {
   const { progress } = useProgress();
   return (
     <div className="absolute inset-0 flex flex-col items-center justify-center bg-transparent z-50 pointer-events-none lg:pl-[50%]">
-      <div className="text-neon-cyan font-mono text-sm mb-4">Initializing Holographic Core...</div>
+      <div className="text-slate-300 font-mono text-sm mb-4">Initializing Holographic Core...</div>
       <div className="w-48 h-1 bg-slate-800 rounded-full overflow-hidden">
         <div 
-          className="h-full bg-neon-cyan transition-all duration-300 ease-out shadow-[0_0_10px_#00f3ff]"
+          className="h-full bg-white transition-all duration-300 ease-out shadow-[0_0_10px_rgba(255,255,255,0.5)]"
           style={{ width: `${progress}%` }}
         />
       </div>
@@ -42,8 +42,8 @@ export default function HeroAvatar() {
         {/* pointerEvents: 'auto' ensures the canvas catches clicks but passes through empty space */}
         <Canvas camera={{ position: [0, 0, 8], fov: 45 }} style={{ pointerEvents: 'auto' }}>
           <ambientLight intensity={0.4} color="#ffffff" />
-          <directionalLight position={[5, 5, 5]} intensity={1.5} color="#00f3ff" />
-          <directionalLight position={[-5, -5, -5]} intensity={0.8} color="#b500ff" />
+          <directionalLight position={[5, 5, 5]} intensity={2.0} color="#ffffff" />
+          <directionalLight position={[-5, -5, -5]} intensity={0.5} color="#301040" />
           <PhysicsScene />
         </Canvas>
       </React.Suspense>
