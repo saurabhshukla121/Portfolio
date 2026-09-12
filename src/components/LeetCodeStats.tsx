@@ -30,7 +30,7 @@ const CircularProgress = ({ value, max, label, color, labelColor }: ProgressProp
     <div className="flex flex-col items-center justify-center relative" role="figure" aria-label={`${label}: ${progress} of ${max}`}>
       <svg className="w-32 h-32" viewBox="0 0 128 128" aria-hidden="true">
         <circle cx="64" cy="64" r="54" stroke="rgba(255,255,255,0.05)" strokeWidth="8" fill="transparent" />
-        <g style={{ transformBox: 'fill-box' as any, transformOrigin: 'center' }}>
+        <g transform="rotate(-90 64 64)">
           <circle 
             cx="64" cy="64" r="54" 
             stroke={strokeColor} 
@@ -40,7 +40,7 @@ const CircularProgress = ({ value, max, label, color, labelColor }: ProgressProp
             strokeDashoffset={339.29 - (339.29 * percentage) / 100}
             strokeLinecap="round"
             className="transition-[stroke-dashoffset] duration-1000 ease-out"
-            style={{ filter: `drop-shadow(0 0 6px ${strokeColor}40)`, transform: 'rotate(-90deg)' }}
+            style={{ filter: `drop-shadow(0 0 6px ${strokeColor}40)` }}
           />
         </g>
       </svg>

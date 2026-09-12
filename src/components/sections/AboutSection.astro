@@ -1,0 +1,26 @@
+---
+import SectionPanel from "../SectionPanel.astro";
+import GlowCard from "../TiltCard";
+---
+<SectionPanel id="about" number="02" label="About" class="about-panel">
+    <div class="about-card"><GlowCard glowColor="ambient" client:visible>
+      <h2 data-reveal class="text-4xl font-bold mb-4 text-white">About Me</h2>
+      <div class="space-y-4 text-lg text-slate-300 leading-relaxed font-sans">
+        <p data-reveal>
+          I am a passionate <strong class="text-white"
+            >Full-Stack Developer</strong
+          > with 3&nbsp;years of professional experience building scalable web applications.
+          <br />
+          I think from first principles, look for hidden patterns, and optimize beyond
+          the framework level. My goal is to make difficult systems easier to understand,
+          build, and improve.
+        </p>
+        <p data-reveal>
+          When I&rsquo;m not coding, I&rsquo;m probably lifting weights,
+          listening to music, or exploring whatever nerdy rabbit hole found me
+          that week.
+        </p>
+      </div>
+    </GlowCard></div>
+  
+</SectionPanel>

@@ -1,81 +1,76 @@
 ---
-import '../styles/global.css';
+import "../styles/global.css";
+import ScrollOrchestrator from "../components/ScrollOrchestrator.astro";
 
 interface Props {
-	title: string;
+  title: string;
 }
 
 const { title } = Astro.props;
 ---
 
 <!doctype html>
-<html lang="en" class="dark scroll-smooth">
-	<head>
-		<meta charset="UTF-8" />
-		<meta name="description" content="Full-Stack Developer Portfolio" />
-		<meta name="viewport" content="width=device-width" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<meta name="generator" content={Astro.generator} />
-		<!-- Fonts -->
-		<link rel="preconnect" href="https://fonts.googleapis.com">
-		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-		<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;800&family=Fira+Code:wght@400;600&display=swap" rel="stylesheet">
-		<title>{title}</title>
-	</head>
-	<body class="bg-dark-slate text-slate-300 font-sans antialiased selection:bg-slate-200 selection:text-dark-slate overflow-x-hidden min-h-screen relative isolate">
-		<!-- Scroll Progress Bar -->
-		<div class="fixed top-0 left-0 w-full h-1 z-50 pointer-events-none bg-slate-900/50">
-			<div id="scroll-progress-bar" class="h-full bg-amber-500 w-0 transition-[width] duration-75 ease-out shadow-[0_0_10px_rgba(245,158,11,0.5)]"></div>
-		</div>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="description" content="Full-Stack Developer Portfolio" />
+    <meta name="viewport" content="width=device-width" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="generator" content={Astro.generator} />
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;800&family=Fira+Code:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <title>{title}</title>
+  </head>
+  <body
+    class="bg-dark-slate text-slate-300 font-sans antialiased selection:bg-slate-200 selection:text-dark-slate overflow-x-hidden min-h-screen relative isolate"
+  >
+    <!-- Scroll Progress Bar -->
+    <div
+      class="fixed top-0 left-0 w-full h-1 z-50 pointer-events-none bg-slate-900/50"
+    >
+      <div
+        id="scroll-progress-bar"
+        class="h-full bg-amber-500 w-full origin-left scale-x-0 shadow-[0_0_10px_rgba(245,158,11,0.5)]"
+      >
+      </div>
+    </div>
 
-		<div
-			data-aifx="starfield"
-			data-aifx-colors="#9f0712,#f54927,#e1712b,#2a9689"
-			data-aifx-bg="#050508"
-			data-aifx-speed="0.6"
-			data-aifx-density="0.75"
-			data-aifx-shooting="0.5"
-			data-aifx-angle="219"
-			data-aifx-mouse="0"
-			class="absolute inset-0 -z-10 pointer-events-none"
-			aria-hidden="true"
-		></div>
+    <div
+      data-aifx="starfield"
+      data-aifx-colors="#9f0712,#f54927,#e1712b,#2a9689"
+      data-aifx-bg="#050508"
+      data-aifx-speed="0.6"
+      data-aifx-density="0.75"
+      data-aifx-shooting="0.5"
+      data-aifx-angle="219"
+      data-aifx-mouse="0"
+      class="fixed inset-0 -z-10 pointer-events-none"
+      aria-hidden="true"
+    >
+    </div>
 
-		<!-- Skip Link -->
-		<a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:bg-white focus:text-dark-slate focus:px-4 focus:py-2 focus:rounded-lg focus:font-bold">Skip to main content</a>
-		
-        <main id="main-content" class="relative z-10 w-full max-w-7xl mx-auto px-6 sm:px-12 py-12 flex flex-col gap-32">
-			<slot />
-		</main>
+    <!-- Skip Link -->
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:bg-white focus:text-dark-slate focus:px-4 focus:py-2 focus:rounded-lg focus:font-bold"
+      >Skip to main content</a
+    >
 
-		<script defer src="https://cdn.aidesigner.ai/effects/runtime/v1.js"></script>
-		<script>
-			const updateScrollProgress = () => {
-				const scrollProgress = document.getElementById('scroll-progress-bar');
-				if (!scrollProgress) return;
-				
-				const scrollTop = window.scrollY || document.documentElement.scrollTop;
-				const scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-				
-				// Handle case where page isn't scrollable
-				if (scrollHeight <= 0) {
-					scrollProgress.style.width = '100%';
-					return;
-				}
-				
-				const progress = (scrollTop / scrollHeight) * 100;
-				scrollProgress.style.width = `${progress}%`;
-			};
+    <main
+      id="main-content"
+      tabindex="-1"
+      class="relative z-10 w-full"
+    >
+      <slot />
+    </main>
 
-			// Listen to scroll and resize events
-			window.addEventListener('scroll', updateScrollProgress, { passive: true });
-			window.addEventListener('resize', updateScrollProgress, { passive: true });
-			
-			// Initial calculation on load
-			updateScrollProgress();
-			
-			// Support for Astro view transitions if they are added later
-			document.addEventListener('astro:page-load', updateScrollProgress);
-		</script>
-	</body>
+    <script defer src="https://cdn.aidesigner.ai/effects/runtime/v1.js"
+    ></script>
+    <ScrollOrchestrator />
+  </body>
 </html>

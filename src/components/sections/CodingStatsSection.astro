@@ -1,0 +1,39 @@
+---
+import SectionPanel from "../SectionPanel.astro";
+import LeetCodeStats from "../LeetCodeStats";
+---
+<SectionPanel id="stats" number="05" label="Coding Stats" class="stats-panel">
+      <h2 data-reveal class="text-4xl font-bold text-white">Coding Stats</h2>
+
+      <div data-reveal class="glass-card ambient-border-glow p-8 w-full">
+        <h3
+          class="text-xl font-bold mb-6 text-white text-center uppercase tracking-wider"
+        >
+          LeetCode Progress
+        </h3>
+        <LeetCodeStats client:visible />
+      </div>
+
+      <div
+        data-reveal class="glass-card ambient-border-glow p-8 w-full flex flex-col items-center justify-center"
+      >
+        <h3 class="text-xl font-bold mb-4 text-white uppercase tracking-wider">
+          GitHub Activity
+        </h3>
+        <div
+          class="w-full h-32 flex items-center justify-center bg-slate-900/50 rounded-lg border border-slate-700/50 overflow-hidden relative"
+        >
+          {/* Placeholder for actual Github Heatmap */}
+          <div
+            class="absolute inset-0 bg-[url('https://ghchart.rshah.org/00ff66/your-github-username')] bg-center bg-no-repeat bg-contain opacity-70 filter hue-rotate-15"
+          >
+          </div>
+          <p
+            class="font-mono text-slate-500 z-10 bg-dark-slate/80 px-4 py-2 rounded"
+          >
+            ghchart heatmap here
+          </p>
+        </div>
+      </div>
+    
+</SectionPanel>

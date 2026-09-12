@@ -1,0 +1,29 @@
+---
+const sections = [
+  ['hero', 'Hero'], ['about', 'About'], ['skills', 'Tech Stack'],
+  ['experience', 'Experience'], ['stats', 'Coding Stats'],
+  ['projects', 'Projects'], ['contact', 'Contact'],
+];
+---
+<nav class="section-nav" aria-label="Portfolio sections">
+  <span class="section-nav-count" aria-hidden="true"><span id="section-current">01</span> / 07</span>
+  <ol>
+    {sections.map(([id, label], index) => (
+      <li><a href={`#${id}`} data-section-link={id} aria-label={`${index + 1}. ${label}`} aria-current={index === 0 ? 'location' : undefined}>
+        <span class="section-nav-label">{label}</span>
+        <span class="section-nav-mark" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+      </a></li>
+    ))}
+  </ol>
+</nav>
+<script>
+  import { initScrollExperience } from '../scripts/scroll-experience';
+  let dispose: (() => void) | undefined;
+  function initialize() {
+    dispose?.();
+    dispose = initScrollExperience();
+  }
+  initialize();
+  document.addEventListener('astro:page-load', initialize);
+  document.addEventListener('astro:before-swap', () => dispose?.());
+</script>

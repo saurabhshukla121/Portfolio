@@ -36,15 +36,32 @@ function Loader() {
 }
 
 export default function HeroAvatar() {
+  const container = React.useRef<HTMLDivElement>(null);
+  const [active, setActive] = React.useState(true);
+  const [reducedMotion, setReducedMotion] = React.useState(false);
+  React.useEffect(() => {
+    const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let visible = true;
+    const update = () => {
+      setActive(visible && !document.hidden);
+      setReducedMotion(motion.matches);
+    };
+    const observer = new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; update(); });
+    if (container.current) observer.observe(container.current);
+    document.addEventListener('visibilitychange', update);
+    motion.addEventListener('change', update);
+    update();
+    return () => { observer.disconnect(); document.removeEventListener('visibilitychange', update); motion.removeEventListener('change', update); };
+  }, []);
   return (
-    <div className="absolute inset-0 w-full h-full pointer-events-none">
+    <div ref={container} className="absolute inset-0 w-full h-full pointer-events-none">
       <React.Suspense fallback={<Loader />}>
         {/* pointerEvents: 'auto' ensures the canvas catches clicks but passes through empty space */}
-        <Canvas camera={{ position: [0, 0, 8], fov: 45 }} style={{ pointerEvents: 'auto' }}>
+        <Canvas frameloop={!active ? 'never' : reducedMotion ? 'demand' : 'always'} dpr={[1, 1.5]} camera={{ position: [0, 0, 8], fov: 45 }} style={{ pointerEvents: 'auto', touchAction: 'pan-y' }}>
           <ambientLight intensity={0.4} color="#ffffff" />
           <directionalLight position={[5, 5, 5]} intensity={2.0} color="#ffffff" />
           <directionalLight position={[-5, -5, -5]} intensity={0.5} color="#301040" />
-          <PhysicsScene />
+          <PhysicsScene reducedMotion={reducedMotion} />
         </Canvas>
       </React.Suspense>
     </div>

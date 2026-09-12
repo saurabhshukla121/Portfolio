@@ -1,0 +1,34 @@
+---
+interface Props {
+  id: string;
+  number: string;
+  label: string;
+  class?: string;
+}
+const { id, number, label, class: className = '' } = Astro.props;
+---
+
+<section id={id} data-section data-label={label} aria-label={label} tabindex="-1" class:list={['section-panel', className]}>
+  {id !== 'about' && (
+    <div
+      data-aifx="starfield"
+      data-aifx-colors="#9f0712,#f54927,#e1712b,#2a9689"
+      data-aifx-bg="#050508"
+      data-aifx-speed="0.6"
+      data-aifx-density="0.75"
+      data-aifx-shooting="0.5"
+      data-aifx-angle="219"
+      data-aifx-mouse="0"
+      class="section-starfield"
+      aria-hidden="true"
+    />
+  )}
+  <div class="section-surface" aria-hidden="true"></div>
+  <div class="section-content">
+    <div class="section-kicker" data-reveal>
+      <span>{number} / {label}</span>
+      <span class="section-kicker-line" aria-hidden="true"></span>
+    </div>
+    <slot />
+  </div>
+</section>

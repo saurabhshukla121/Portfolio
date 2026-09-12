@@ -98,7 +98,9 @@ export default function TextDisintegration({ children }: { children: React.React
 
   // 4. RAF Loop for Continuous Collision & Physics
   useEffect(() => {
-    let animationFrameId: number;
+    let animationFrameId = 0;
+    let visible = true;
+    const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
     
     // Tunable Constants
     const EMISSION_SPEED = 4.0;
@@ -107,6 +109,7 @@ export default function TextDisintegration({ children }: { children: React.React
     const CONTACT_OPACITY_MIN = 0.25;
 
     const updateParticles = () => {
+      if (!visible || document.hidden || motion.matches) { animationFrameId = 0; return; }
       const { x: ax, y: ay, radius: ar } = avatarData.current;
       const particleContainer = document.getElementById('obsidian-particles');
 
@@ -223,8 +226,33 @@ export default function TextDisintegration({ children }: { children: React.React
       animationFrameId = requestAnimationFrame(updateParticles);
     };
     
-    updateParticles();
-    return () => cancelAnimationFrame(animationFrameId);
+    const syncActivity = () => {
+      cancelAnimationFrame(animationFrameId);
+      animationFrameId = 0;
+      if (visible && !document.hidden && !motion.matches) updateParticles();
+      else {
+        particles.current.forEach(p => p.el.remove());
+        particles.current = [];
+        avatarData.current = { x: -9999, y: -9999, radius: 0 };
+        activeWords.current.forEach(word => {
+          word.style.opacity = '1'; word.style.transform = 'scale(1)';
+          word.dataset.opacity = '1'; word.dataset.scale = '1';
+        });
+      }
+    };
+    const observer = new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; syncActivity(); });
+    if (containerRef.current) observer.observe(containerRef.current);
+    document.addEventListener('visibilitychange', syncActivity);
+    motion.addEventListener('change', syncActivity);
+    syncActivity();
+    return () => {
+      cancelAnimationFrame(animationFrameId);
+      observer.disconnect();
+      document.removeEventListener('visibilitychange', syncActivity);
+      motion.removeEventListener('change', syncActivity);
+      particles.current.forEach(p => p.el.remove());
+      particles.current = [];
+    };
   }, []);
 
   return (

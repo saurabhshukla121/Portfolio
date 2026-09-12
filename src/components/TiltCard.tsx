@@ -3,7 +3,7 @@ import React, { useRef, useState } from 'react';
 interface GlowCardProps {
   children: React.ReactNode;
   className?: string;
-  glowColor?: 'cyan' | 'purple' | 'none';
+  glowColor?: 'cyan' | 'purple' | 'ambient' | 'none';
 }
 
 export default function GlowCard({ children, className = '', glowColor = 'none' }: GlowCardProps) {
@@ -61,4 +61,3 @@ export default function GlowCard({ children, className = '', glowColor = 'none' 
     </div>
   );
 }
-

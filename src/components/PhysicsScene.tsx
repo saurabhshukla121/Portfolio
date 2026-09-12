@@ -14,8 +14,8 @@ const TAP_SPIN_IMPULSE = 15.0;
 const MODEL_RADIUS = 1.6;
 const INACTIVITY_TIMEOUT = 15000; // 15 seconds
 
-export function PhysicsScene() {
-  const { viewport, size } = useThree();
+export function PhysicsScene({ reducedMotion = false }: { reducedMotion?: boolean }) {
+  const { viewport, size, gl, invalidate } = useThree();
   const modelRef = useRef<THREE.Group>(null);
   const glitchRef = useRef<GlitchEffectRef>(null);
   
@@ -98,6 +98,7 @@ export function PhysicsScene() {
       state.current.lastPointerPos = { x: e.clientX, y: e.clientY, time: now };
       pingInteraction();
       emitAvatarPosition(state.current.position);
+      invalidate();
     }
   };
 
@@ -128,11 +129,12 @@ export function PhysicsScene() {
     const ndcX = worldPos.x / (viewport.width / 2);
     const ndcY = centerY / (viewport.height / 2);
     
-    const screenX = (ndcX * 0.5 + 0.5) * size.width;
-    const screenY = (-ndcY * 0.5 + 0.5) * size.height;
+    const bounds = gl.domElement.getBoundingClientRect();
+    const screenX = bounds.left + (ndcX * 0.5 + 0.5) * bounds.width;
+    const screenY = bounds.top + (-ndcY * 0.5 + 0.5) * bounds.height;
 
     // Convert MODEL_RADIUS to exact screen pixels for an accurate interaction radius
-    const screenRadius = MODEL_RADIUS * (size.width / viewport.width) * 1.5;
+    const screenRadius = MODEL_RADIUS * (bounds.width / viewport.width) * 1.5;
 
     window.dispatchEvent(new CustomEvent('avatar-position', {
       detail: { x: screenX, y: screenY, radius: screenRadius }
@@ -140,7 +142,8 @@ export function PhysicsScene() {
   };
 
   useFrame((r3fState, delta) => {
-    if (!modelRef.current) return;
+    if (!modelRef.current || reducedMotion) return;
+    delta = Math.min(delta, 0.05);
     const s = state.current;
     const m = modelRef.current;
 
