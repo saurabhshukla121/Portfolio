@@ -1,11 +1,10 @@
 ---
 interface Props {
   id: string;
-  number: string;
   label: string;
   class?: string;
 }
-const { id, number, label, class: className = '' } = Astro.props;
+const { id, label, class: className = '' } = Astro.props;
 ---
 
 <section id={id} data-section data-label={label} aria-label={label} tabindex="-1" class:list={['section-panel', className]}>
@@ -25,10 +24,6 @@ const { id, number, label, class: className = '' } = Astro.props;
   )}
   <div class="section-surface" aria-hidden="true"></div>
   <div class="section-content">
-    <div class="section-kicker" data-reveal>
-      <span>{number} / {label}</span>
-      <span class="section-kicker-line" aria-hidden="true"></span>
-    </div>
     <slot />
   </div>
 </section>
