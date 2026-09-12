@@ -32,12 +32,12 @@ import TextDisintegration from "../TextDisintegration";
     >
       <!-- Left Half: Text Content (Server-Side Rendered instantly, wrapped in React Island for effects) -->
       <div class="hero-copy"><TextDisintegration client:load>
-        <h1
-          class="text-5xl lg:text-7xl font-extrabold tracking-tight text-white"
-        >
-          Hello there! <span class="ambient-text-glow inline-block">
-            I'm Saurabh Shukla</span
-          >
+        <h1 class="hero-title font-extrabold text-white">
+          <span class="hero-greeting">Hello there!</span>
+          <span class="hero-identity">
+            <span class="hero-intro">I'm</span>
+            <span class="hero-name ambient-text-glow">Saurabh Shukla</span>
+          </span>
         </h1>
         <p class="text-xl lg:text-2xl text-slate-400 font-mono">
           I build high-throughput systems with first-principles thinking, strong
