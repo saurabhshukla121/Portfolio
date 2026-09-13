@@ -1,43 +1,116 @@
 ---
 import SectionPanel from "../SectionPanel.astro";
----
-<SectionPanel id="experience" index={3} label="Experience" class="experience-panel">
-    <div class="glass-card p-12 w-full">
-      <h2 data-reveal class="text-4xl font-bold mb-8">Experience</h2>
-      <div class="relative border-l-2 border-slate-700 ml-4 pl-8 space-y-12">
-        <div class="relative" data-reveal>
-          <div
-            class="absolute -left-[41px] top-1 h-5 w-5 rounded-full bg-slate-300 shadow-[0_0_10px_rgba(255,255,255,0.5)]"
-          >
-          </div>
-          <h3 class="text-2xl font-bold text-white">Full-Stack Engineer</h3>
-          <span class="text-slate-300 font-mono text-sm block mb-4"
-            >Tech Corp • 2024 - Present</span
-          >
-          <p class="text-slate-400">
-            Leading the development of highly scalable Next.js applications and
-            optimizing PostgreSQL databases for enterprise clients. Mentoring
-            junior developers and introducing gamified UI elements to internal
-            tools.
-          </p>
-        </div>
+import { SiBarclays } from "react-icons/si";
 
-        <div class="relative" data-reveal>
-          <div
-            class="absolute -left-[41px] top-1 h-5 w-5 rounded-full bg-slate-700 border-2 border-slate-400"
+const roles = [
+  {
+    level: "BA4",
+    title: "Software Engineer II",
+    start: "Mar 2025",
+    startDate: "2025-03",
+    end: "Present",
+    current: true,
+    technologies: ["Java", "Spring Boot", "JavaScript", "React", "React Native", "Microservices", "Jenkins", "AWS"],
+    achievements: [
+      "Led backend development of a new microservice within a service mesh architecture, collaborating with UI, business, and downstream API teams to digitize engagement for <strong>120K customers</strong> — resulting in a <strong>30-point NPS gain</strong>, <strong>30% reduction in customer complaints</strong>, and <strong>€313K annual savings</strong>.",
+      "Diagnosed and resolved a critical production bug on a newly launched service within <strong>3 hours</strong> of detection, restoring service before major customer impact.",
+      "Designed and implemented an automated architecture to refresh third-party customer data for KYC optimization, integrating with a large-scale distributed system with zero regression to existing flows.",
+      "Redesigned &amp; implemented the business customer onboarding process, reducing turnaround time by <strong>95%</strong> — from 5–7 days to under 4 hours — through streamlined workflows, improving customer satisfaction and time-to-activation.",
+      "Partnered with business stakeholders to gather, refine, and translate requirements into scalable technical solutions aligned with organizational goals.",
+      "Mentored new graduate engineers through structured onboarding, code reviews, and pair programming, accelerating their transition into independent, high-performing contributors.",
+    ],
+  },
+  {
+    level: "BA3",
+    title: "Software Engineer",
+    start: "Jul 2023",
+    startDate: "2023-07",
+    end: "Mar 2025",
+    endDate: "2025-03",
+    current: false,
+    technologies: ["Java", "Spring Boot", "Distributed Systems", "Automation", "Selenium"],
+    achievements: [
+      "Led migration of legacy applications from <strong>Java 8 to Java 21</strong>, Spring Boot 2.x → 3.5 migration, and upgraded associated React codebases, modernizing the tech stack and improving long-term maintainability.",
+      "Built an internal UI test automation framework using Selenium, cutting manual testing effort by <strong>60–85%</strong> and enabling faster sanity checks across the team.",
+      "Conducted Java training sessions for cross-functional teams, upskilling testers on automation framework usage and improving overall QA efficiency.",
+    ],
+  },
+];
+---
+
+<SectionPanel id="experience" index={3} label="Experience" class="experience-panel">
+  <div class="experience-shell">
+    <header class="experience-header" data-reveal>
+      <div>
+        <p class="experience-eyebrow">Career timeline</p>
+        <h2 class="font-bold text-white">Experience</h2>
+      </div>
+      <p class="experience-scroll-hint">
+        <span aria-hidden="true">↓</span>
+        Scroll to follow the journey
+      </p>
+    </header>
+
+    <div class="experience-viewport" data-experience-viewport>
+      <div class="experience-timeline" data-experience-track>
+        {roles.map((role, index) => (
+          <article
+            class:list={["experience-entry", "experience-role", { "is-current": index === 0 }]}
+            data-experience-entry
+            data-reveal
           >
+            <div class="experience-marker" aria-hidden="true">
+              <span>{role.current ? "Now" : role.start.slice(-4)}</span>
+            </div>
+
+            <div class="experience-card">
+              <div class="experience-role-logo" aria-hidden="true">
+                <SiBarclays />
+              </div>
+
+              <div class="experience-card-content">
+                <div class="experience-role-heading">
+                  <div>
+                    <p class="experience-company">Barclays <span>Pune</span></p>
+                    <h3>{role.title} <span>{role.level}</span></h3>
+                  </div>
+                  <span class="experience-dates">
+                    <time datetime={role.startDate}>{role.start}</time> —
+                    {role.endDate ? <time datetime={role.endDate}>{role.end}</time> : role.end}
+                  </span>
+                </div>
+
+                <ul class="experience-tech" aria-label={`${role.title} technologies`}>
+                  {role.technologies.map(technology => <li>{technology}</li>)}
+                </ul>
+
+                <ul class="experience-achievements">
+                  {role.achievements.map(achievement => <li set:html={achievement} />)}
+                </ul>
+              </div>
+            </div>
+          </article>
+        ))}
+
+        <article class="experience-entry experience-education" data-experience-entry data-reveal>
+          <div class="experience-marker" aria-hidden="true"><span>2019</span></div>
+          <div class="experience-card education-card">
+            <div class="education-monogram" aria-hidden="true">LNMIIT</div>
+            <div>
+              <p class="education-label">Education</p>
+              <h3>The LNM Institute of Information Technology</h3>
+              <p>Bachelor of Technology – BTech, Computer Science</p>
+              <span class="experience-dates">
+                <time datetime="2019">2019</time> — <time datetime="2023">2023</time>
+              </span>
+            </div>
           </div>
-          <h3 class="text-2xl font-bold text-white">Frontend Developer</h3>
-          <span class="text-slate-400 font-mono text-sm block mb-4"
-            >Web Solutions • 2022 - 2024</span
-          >
-          <p class="text-slate-400">
-            Built responsive Single Page Applications using React and Tailwind
-            CSS. Integrated RESTful APIs and improved overall page load speeds
-            by 40%.
-          </p>
-        </div>
+        </article>
       </div>
     </div>
-  
+
+    <div class="experience-progress" aria-hidden="true">
+      <span data-experience-progress></span>
+    </div>
+  </div>
 </SectionPanel>

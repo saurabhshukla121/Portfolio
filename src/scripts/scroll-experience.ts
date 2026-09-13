@@ -15,17 +15,27 @@ export function initScrollExperience() {
   let disposed = false;
   let active = '';
   const desktopScrollStep = 2;
+  const experienceIndex = sections.findIndex(section => section.id === 'experience');
+  const experienceJourneySteps = 3;
+  const revealEndSteps = (index: number) => (
+    index * desktopScrollStep + (experienceIndex >= 0 && index > experienceIndex ? experienceJourneySteps : 0)
+  );
+  const revealStartSteps = (index: number) => revealEndSteps(index) - desktopScrollStep;
+  const sectionStop = (index: number) => revealEndSteps(index) * window.innerHeight;
 
   media.add({
     desktop: '(min-width: 1024px) and (min-height: 720px)',
     reduce: '(prefers-reduced-motion: reduce)',
   }, context => {
     const { desktop, reduce } = context.conditions!;
+    let experienceResizeObserver: ResizeObserver | undefined;
+    let experienceRefreshTimer = 0;
     if (reduce) return;
 
     if (desktop) {
       document.documentElement.classList.add('scroll-reveal-ready');
-      const sectionStop = (index: number) => index * window.innerHeight * desktopScrollStep;
+      const documentSteps = revealEndSteps(sections.length - 1) + 1;
+      document.documentElement.style.setProperty('--scroll-document-height', `${documentSteps * 100}svh`);
 
       // Every scene is fixed by CSS. ScrollTrigger owns only the clip radius,
       // avoiding transform corrections against native sticky positioning.
@@ -37,7 +47,7 @@ export function initScrollExperience() {
           defaults: { ease: 'none' },
           scrollTrigger: {
             trigger: next,
-            start: () => sectionStop(sectionIndex - 1),
+            start: () => revealStartSteps(sectionIndex) * window.innerHeight,
             end: () => sectionStop(sectionIndex),
             scrub: true,
             invalidateOnRefresh: true,
@@ -48,6 +58,54 @@ export function initScrollExperience() {
             duration: 1,
           }, 0);
       });
+
+      const experienceViewport = document.querySelector<HTMLElement>('[data-experience-viewport]');
+      const experienceTrack = document.querySelector<HTMLElement>('[data-experience-track]');
+      const experienceProgress = document.querySelector<HTMLElement>('[data-experience-progress]');
+      const experienceEntries = Array.from(document.querySelectorAll<HTMLElement>('[data-experience-entry]'));
+      if (experienceIndex >= 0 && experienceViewport && experienceTrack) {
+        const journeyStart = () => sectionStop(experienceIndex);
+        const journeyEnd = () => journeyStart() + experienceJourneySteps * window.innerHeight;
+        const travelDistance = () => Math.max(0, experienceTrack.scrollHeight - experienceViewport.clientHeight);
+        const updateCurrentEntry = () => {
+          const viewportCenter = experienceViewport.getBoundingClientRect().top + experienceViewport.clientHeight * .48;
+          let closestIndex = 0;
+          let closestDistance = Number.POSITIVE_INFINITY;
+          experienceEntries.forEach((entry, index) => {
+            const rect = entry.getBoundingClientRect();
+            const distance = Math.abs(rect.top + rect.height * .38 - viewportCenter);
+            if (distance < closestDistance) {
+              closestDistance = distance;
+              closestIndex = index;
+            }
+          });
+          experienceEntries.forEach((entry, index) => entry.classList.toggle('is-current', index === closestIndex));
+        };
+
+        gsap.set(experienceTrack, { y: 0 });
+        if (experienceProgress) gsap.set(experienceProgress, { scaleY: 0 });
+        gsap.timeline({
+          defaults: { ease: 'none' },
+          scrollTrigger: {
+            trigger: '#experience',
+            start: journeyStart,
+            end: journeyEnd,
+            scrub: true,
+            invalidateOnRefresh: true,
+            onUpdate: updateCurrentEntry,
+            onRefresh: updateCurrentEntry,
+          },
+        })
+          .to(experienceTrack, { y: () => -travelDistance(), duration: 1 }, 0)
+          .to(experienceProgress, { scaleY: 1, duration: 1 }, 0);
+
+        experienceResizeObserver = new ResizeObserver(() => {
+          window.clearTimeout(experienceRefreshTimer);
+          experienceRefreshTimer = window.setTimeout(() => ScrollTrigger.refresh(), 80);
+        });
+        experienceResizeObserver.observe(experienceViewport);
+        experienceResizeObserver.observe(experienceTrack);
+      }
 
       document.querySelectorAll<HTMLElement>('#projects .project-reveal').forEach((card, index) => {
         gsap.fromTo(card,
@@ -79,7 +137,10 @@ export function initScrollExperience() {
     }
 
     return () => {
+      experienceResizeObserver?.disconnect();
+      window.clearTimeout(experienceRefreshTimer);
       document.documentElement.classList.remove('scroll-reveal-ready');
+      document.documentElement.style.removeProperty('--scroll-document-height');
     };
   });
 
@@ -89,11 +150,11 @@ export function initScrollExperience() {
     if (progress) progress.style.transform = `scaleX(${range > 0 ? Math.min(1, Math.max(0, window.scrollY / range)) : 1})`;
     let current: HTMLElement | undefined;
     if (document.documentElement.classList.contains('scroll-reveal-ready')) {
-      const sectionStep = window.innerHeight * desktopScrollStep;
-      const index = Math.min(
-        sections.length - 1,
-        Math.max(0, Math.floor((window.scrollY + sectionStep * 0.5) / sectionStep)),
-      );
+      let index = 0;
+      for (let sectionIndex = 1; sectionIndex < sections.length; sectionIndex += 1) {
+        const midpoint = (revealStartSteps(sectionIndex) + desktopScrollStep * .5) * window.innerHeight;
+        if (window.scrollY >= midpoint) index = sectionIndex;
+      }
       current = sections[index];
     } else {
       current = sections[0];
@@ -116,7 +177,7 @@ export function initScrollExperience() {
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const sectionIndex = sections.indexOf(target);
     const targetTop = document.documentElement.classList.contains('scroll-reveal-ready') && sectionIndex >= 0
-      ? sectionIndex * window.innerHeight * desktopScrollStep
+      ? sectionStop(sectionIndex)
       : target.offsetTop;
     window.scrollTo({ top: targetTop, behavior: smooth && !reduce ? 'smooth' : 'instant' });
     if (target.matches('[data-section], #main-content')) target.focus({ preventScroll: true });
