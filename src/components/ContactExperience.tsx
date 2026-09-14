@@ -4,7 +4,6 @@ import emailjs from "@emailjs/browser";
 import {
   FiAlertCircle,
   FiArrowUpRight,
-  FiBriefcase,
   FiCalendar,
   FiCheckCircle,
   FiClock,
@@ -204,138 +203,130 @@ export default function ContactExperience() {
           </button>
         </nav>
 
-        <aside className="contact-profile" aria-label="Contact details">
-          <div className="contact-availability">
-            <div className="contact-availability-icon"><FiBriefcase aria-hidden="true" /></div>
-            <div>
-              <span>Current signal</span>
-              <strong>Software Engineer II</strong>
-              <small>Barclays · Pune, India</small>
-            </div>
-          </div>
-
-          <p className="contact-summary">
-            Currently a Full Stack Engineer at Barclays — open to select opportunities
-            <span> (freelance &amp; full-time).</span>
-          </p>
-
-          <a className="contact-calendly" href={contactLinks.calendly} target="_blank" rel="noopener noreferrer" aria-label="Schedule a call">
-            <FiCalendar aria-hidden="true" />
-            <span><strong>Schedule a 30 min call</strong><small>Open Calendly</small></span>
-            <FiArrowUpRight aria-hidden="true" />
-          </a>
-        </aside>
-
         <form className="contact-form" onSubmit={handleSubmit(submitForm)} noValidate>
-          <div className="contact-form-intro">
-            <div>
-              <span>Direct transmission</span>
-              <h3>Tell me what you have in mind.</h3>
+          <div className="contact-form-top">
+            <div className="contact-form-intro">
+              <div>
+                <span>Direct transmission</span>
+                <h3>Have something to discuss? Transmit your message and I’ll get back to you soon.</h3>
+              </div>
+              <FiSend aria-hidden="true" />
             </div>
-            <FiSend aria-hidden="true" />
+
+            <a className="contact-calendly" href={contactLinks.calendly} target="_blank" rel="noopener noreferrer" aria-label="Schedule a call">
+              <FiCalendar aria-hidden="true" />
+              <span><strong>Schedule a 30 min call</strong><small>Open Calendly</small></span>
+              <FiArrowUpRight aria-hidden="true" />
+            </a>
           </div>
 
-          <div className="contact-form-grid">
-            <div className="contact-field">
-              <label htmlFor="contact-name">Name <span aria-hidden="true">*</span></label>
-              <input
-                id="contact-name"
-                type="text"
-                autoComplete="name"
-                placeholder="Jane Doe"
-                aria-invalid={Boolean(errors.name)}
-                aria-describedby={errors.name ? "contact-name-error" : undefined}
-                {...register("name", {
-                  required: "Please enter at least 2 characters.",
-                  validate: (value) => value.trim().length >= 2 || "Please enter at least 2 characters.",
-                })}
-              />
-              <FieldError id="contact-name-error" message={errors.name?.message} />
+          <div className="contact-form-layout">
+            <div className="contact-details-fields">
+              <div className="contact-form-grid">
+                <div className="contact-field">
+                  <label htmlFor="contact-name">Name <span aria-hidden="true">*</span></label>
+                  <input
+                    id="contact-name"
+                    type="text"
+                    autoComplete="name"
+                    placeholder="Jane Doe"
+                    aria-invalid={Boolean(errors.name)}
+                    aria-describedby={errors.name ? "contact-name-error" : undefined}
+                    {...register("name", {
+                      required: "Please enter at least 2 characters.",
+                      validate: (value) => value.trim().length >= 2 || "Please enter at least 2 characters.",
+                    })}
+                  />
+                  <FieldError id="contact-name-error" message={errors.name?.message} />
+                </div>
+
+                <div className="contact-field">
+                  <label htmlFor="contact-email">Email <span aria-hidden="true">*</span></label>
+                  <input
+                    id="contact-email"
+                    type="email"
+                    inputMode="email"
+                    autoComplete="email"
+                    spellCheck="false"
+                    placeholder="jane@example.com"
+                    aria-invalid={Boolean(errors.email)}
+                    aria-describedby={errors.email ? "contact-email-error" : undefined}
+                    {...register("email", {
+                      required: "Please enter a valid email address.",
+                      validate: (value) => emailPattern.test(value.trim()) || "Please enter a valid email address.",
+                    })}
+                  />
+                  <FieldError id="contact-email-error" message={errors.email?.message} />
+                </div>
+              </div>
+
+              <div className="contact-field">
+                <label htmlFor="contact-reason">Reason for reaching out <span aria-hidden="true">*</span></label>
+                <select
+                  id="contact-reason"
+                  aria-invalid={Boolean(errors.reason)}
+                  aria-describedby={errors.reason ? "contact-reason-error" : undefined}
+                  {...register("reason", { required: "Please select a reason for reaching out." })}
+                >
+                  <option value="">Select a reason</option>
+                  {reasons.map((reason) => <option key={reason} value={reason}>{reason}</option>)}
+                </select>
+                <FieldError id="contact-reason-error" message={errors.reason?.message} />
+              </div>
+
+              {isOther && (
+                <div className="contact-field contact-custom-field">
+                  <label htmlFor="contact-custom-reason">Please specify <span aria-hidden="true">*</span></label>
+                  <input
+                    id="contact-custom-reason"
+                    type="text"
+                    autoComplete="off"
+                    placeholder="What would you like to discuss?"
+                    aria-invalid={Boolean(errors.custom_reason)}
+                    aria-describedby={errors.custom_reason ? "contact-custom-reason-error" : undefined}
+                    {...register("custom_reason", {
+                      required: "Please specify your reason.",
+                      validate: (value) => value.trim().length >= 2 || "Please add a little more detail.",
+                    })}
+                  />
+                  <FieldError id="contact-custom-reason-error" message={errors.custom_reason?.message} />
+                </div>
+              )}
             </div>
 
-            <div className="contact-field">
-              <label htmlFor="contact-email">Email <span aria-hidden="true">*</span></label>
-              <input
-                id="contact-email"
-                type="email"
-                inputMode="email"
-                autoComplete="email"
-                spellCheck="false"
-                placeholder="jane@example.com"
-                aria-invalid={Boolean(errors.email)}
-                aria-describedby={errors.email ? "contact-email-error" : undefined}
-                {...register("email", {
-                  required: "Please enter a valid email address.",
-                  validate: (value) => emailPattern.test(value.trim()) || "Please enter a valid email address.",
-                })}
-              />
-              <FieldError id="contact-email-error" message={errors.email?.message} />
+            <div className="contact-message-stack">
+              <div className="contact-field contact-message-field">
+                <div className="contact-field-heading">
+                  <label htmlFor="contact-message">Message <span aria-hidden="true">*</span></label>
+                  <span className={message.length > 1000 ? "is-over-limit" : ""} aria-live="polite">
+                    {message.length}/1000
+                  </span>
+                </div>
+                <textarea
+                  id="contact-message"
+                  rows={6}
+                  autoComplete="off"
+                  placeholder="Share the context, scope, or idea…"
+                  aria-invalid={Boolean(errors.message)}
+                  aria-describedby={errors.message ? "contact-message-error contact-message-count" : "contact-message-count"}
+                  {...register("message", {
+                    required: "Please enter at least 10 characters.",
+                    validate: {
+                      minLength: (value) => value.trim().length >= 10 || "Please enter at least 10 characters.",
+                      maxLength: (value) => value.trim().length <= 1000 || "Message must be 1000 characters or fewer.",
+                    },
+                  })}
+                />
+                <span id="contact-message-count" className="sr-only">Message length: {message.length} of 1000 characters.</span>
+                <FieldError id="contact-message-error" message={errors.message?.message} />
+              </div>
+
+              <button className="contact-submit" type="submit" disabled={!isValid || isSubmitting} aria-busy={isSubmitting}>
+                <FiSend aria-hidden="true" />
+                {isSubmitting ? "SENDING..." : "SEND TRANSMISSION"}
+              </button>
             </div>
           </div>
-
-          <div className="contact-field">
-            <label htmlFor="contact-reason">Reason for reaching out <span aria-hidden="true">*</span></label>
-            <select
-              id="contact-reason"
-              aria-invalid={Boolean(errors.reason)}
-              aria-describedby={errors.reason ? "contact-reason-error" : undefined}
-              {...register("reason", { required: "Please select a reason for reaching out." })}
-            >
-              <option value="">Select a reason</option>
-              {reasons.map((reason) => <option key={reason} value={reason}>{reason}</option>)}
-            </select>
-            <FieldError id="contact-reason-error" message={errors.reason?.message} />
-          </div>
-
-          {isOther && (
-            <div className="contact-field contact-custom-field">
-              <label htmlFor="contact-custom-reason">Please specify <span aria-hidden="true">*</span></label>
-              <input
-                id="contact-custom-reason"
-                type="text"
-                autoComplete="off"
-                placeholder="What would you like to discuss?"
-                aria-invalid={Boolean(errors.custom_reason)}
-                aria-describedby={errors.custom_reason ? "contact-custom-reason-error" : undefined}
-                {...register("custom_reason", {
-                  required: "Please specify your reason.",
-                  validate: (value) => value.trim().length >= 2 || "Please add a little more detail.",
-                })}
-              />
-              <FieldError id="contact-custom-reason-error" message={errors.custom_reason?.message} />
-            </div>
-          )}
-
-          <div className="contact-field contact-message-field">
-            <div className="contact-field-heading">
-              <label htmlFor="contact-message">Message <span aria-hidden="true">*</span></label>
-              <span className={message.length > 1000 ? "is-over-limit" : ""} aria-live="polite">
-                {message.length}/1000
-              </span>
-            </div>
-            <textarea
-              id="contact-message"
-              rows={4}
-              autoComplete="off"
-              placeholder="Share the context, scope, or idea…"
-              aria-invalid={Boolean(errors.message)}
-              aria-describedby={errors.message ? "contact-message-error contact-message-count" : "contact-message-count"}
-              {...register("message", {
-                required: "Please enter at least 10 characters.",
-                validate: {
-                  minLength: (value) => value.trim().length >= 10 || "Please enter at least 10 characters.",
-                  maxLength: (value) => value.trim().length <= 1000 || "Message must be 1000 characters or fewer.",
-                },
-              })}
-            />
-            <span id="contact-message-count" className="sr-only">Message length: {message.length} of 1000 characters.</span>
-            <FieldError id="contact-message-error" message={errors.message?.message} />
-          </div>
-
-          <button className="contact-submit" type="submit" disabled={!isValid || isSubmitting} aria-busy={isSubmitting}>
-            <FiSend aria-hidden="true" />
-            {isSubmitting ? "SENDING..." : "SEND TRANSMISSION"}
-          </button>
         </form>
       </div>
     </div>
