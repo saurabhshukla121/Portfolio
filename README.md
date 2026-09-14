@@ -61,3 +61,25 @@ write or administration permissions.
 To rotate the token, create the replacement in GitHub, update the Cloudflare secret,
 deploy or restart the worker, confirm `/api/github-stats` returns data, and then revoke
 the previous token.
+
+## Live LeetCode dashboard
+
+The LeetCode React island requests only `/api/leetcode-stats`. That server route
+aggregates the public profile endpoints for `_SithCoder_`, then stores the normalized
+response in Cloudflare's Cache API for 24 hours. A worker-memory cache provides the
+same 24-hour behavior during local development or when the Cache API is unavailable.
+A second cache entry is retained for up to seven days and is clearly marked as stale
+when an upstream outage requires it. Individual upstream failures are also reported
+per dashboard module so one missing feed does not hide the remaining stats.
+
+Set `LEETCODE_REFRESH_SECRET` as a server-only Cloudflare secret. To refresh immediately,
+send that value in a header; it never needs to reach browser code:
+
+```sh
+curl -H "X-Refresh-Secret: your-secret" "https://your-site.example/api/leetcode-stats?refresh=true"
+```
+
+`LEETCODE_API_BASE_URL` defaults to the public alfa-leetcode-api instance. To migrate
+later, deploy a compatible self-hosted instance and update this environment variable;
+the API response and frontend component need no code changes. No LeetCode credentials,
+cookies, or session data are used.

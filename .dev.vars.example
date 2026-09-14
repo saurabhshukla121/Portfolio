@@ -1,2 +1,5 @@
 # Copy this file to .dev.vars for local Cloudflare runtime development.
 GITHUB_TOKEN=
+
+LEETCODE_API_BASE_URL=https://alfa-leetcode-api.onrender.com
+LEETCODE_REFRESH_SECRET=
