@@ -93,6 +93,7 @@ async function copyText(value: string) {
 
 export default function ContactExperience() {
   const [toast, setToast] = useState<ToastState | null>(null);
+  const [istTime, setIstTime] = useState("--:--:--");
   const {
     register,
     control,
@@ -101,7 +102,7 @@ export default function ContactExperience() {
     resetField,
     formState: { errors, isSubmitting, isValid },
   } = useForm<ContactFormValues>({
-    mode: "onBlur",
+    mode: "onTouched",
     reValidateMode: "onChange",
     defaultValues: {
       name: "",
@@ -115,6 +116,21 @@ export default function ContactExperience() {
   const selectedReason = useWatch({ control, name: "reason" });
   const message = useWatch({ control, name: "message" }) ?? "";
   const isOther = selectedReason === "Other (specify)";
+
+  useEffect(() => {
+    const formatter = new Intl.DateTimeFormat("en-GB", {
+      timeZone: "Asia/Kolkata",
+      hour: "2-digit",
+      minute: "2-digit",
+      second: "2-digit",
+      hourCycle: "h23",
+    });
+    const updateTime = () => setIstTime(formatter.format(new Date()));
+
+    updateTime();
+    const timer = window.setInterval(updateTime, 1000);
+    return () => window.clearInterval(timer);
+  }, []);
 
   useEffect(() => {
     if (!isOther) resetField("custom_reason", { defaultValue: "" });
@@ -179,8 +195,11 @@ export default function ContactExperience() {
         </div>
         <div className="contact-timezone" aria-label="Timezone: India Standard Time, UTC plus 5 hours 30 minutes">
           <FiClock aria-hidden="true" />
-          <span>IST</span>
-          <small>UTC+5:30</small>
+          <time className="contact-live-time" aria-live="off">{istTime}</time>
+          <span className="contact-timezone-meta">
+            <strong>IST</strong>
+            <small>UTC+5:30</small>
+          </span>
         </div>
       </header>
 
