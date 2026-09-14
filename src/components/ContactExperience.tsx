@@ -158,13 +158,17 @@ export default function ContactExperience() {
     }
 
     try {
+      const emailReason = values.reason === "Freelance / Contract"
+        ? "Freelance or Contract"
+        : values.reason;
+
       await emailjs.send(
         emailJsConfig.serviceId,
         emailJsConfig.templateId,
         {
           name: values.name.trim(),
           email: values.email.trim(),
-          reason: values.reason,
+          reason: emailReason,
           custom_reason: isOther ? values.custom_reason.trim() : "",
           message: values.message.trim(),
           submitted_at: new Date().toISOString(),
