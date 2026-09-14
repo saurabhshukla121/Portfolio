@@ -41,3 +41,23 @@ All commands are run from the root of the project, from a terminal:
 ## 👀 Want to learn more?
 
 Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+
+## Live GitHub contribution heatmap
+
+The Coding Stats section requests contribution data from `/api/github-stats`. That
+endpoint runs on Cloudflare and is the only code that can read `GITHUB_TOKEN`; the
+browser never calls GitHub directly. Successful GitHub GraphQL responses are cached
+in the warm worker instance for 12 hours. Responses also send Cloudflare-compatible
+`s-maxage=43200, stale-while-revalidate=86400` cache headers. If a refresh fails and an
+older in-memory response exists, the endpoint serves that stale response instead of
+breaking the section.
+
+For local Cloudflare development, copy `.dev.vars.example` to `.dev.vars` and set a
+fine-grained, read-only GitHub token belonging to `saurabhshukla121`. For a deployed
+site, create a Cloudflare secret named `GITHUB_TOKEN`; never use a `PUBLIC_` prefix.
+The token only needs read access to the profile/contribution data and must not receive
+write or administration permissions.
+
+To rotate the token, create the replacement in GitHub, update the Cloudflare secret,
+deploy or restart the worker, confirm `/api/github-stats` returns data, and then revoke
+the previous token.

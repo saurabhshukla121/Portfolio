@@ -56,7 +56,7 @@ const CircularProgress = ({ value, max, label, color, labelColor }: ProgressProp
 
 export default function LeetCodeStats() {
   return (
-    <div className="flex flex-col sm:flex-row gap-8 justify-around items-center w-full py-8">
+    <div className="leetcode-stats-content flex flex-col sm:flex-row gap-8 justify-around items-center w-full py-8">
       <CircularProgress value={124} max={200} label="Easy" color="cyan" labelColor="text-[#00f3ff]" />
       <CircularProgress value={85} max={150} label="Medium" color="purple" labelColor="text-[#b500ff]" />
       <CircularProgress value={15} max={50} label="Hard" color="green" labelColor="text-[#00ff66]" />

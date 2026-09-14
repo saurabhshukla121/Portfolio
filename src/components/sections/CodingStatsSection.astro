@@ -1,39 +1,41 @@
 ---
 import SectionPanel from "../SectionPanel.astro";
+import GithubHeatmap from "../GithubHeatmap";
 import LeetCodeStats from "../LeetCodeStats";
 ---
+
 <SectionPanel id="stats" index={4} label="Coding Stats" class="stats-panel">
-      <h2 data-reveal class="text-4xl font-bold text-white">Coding Stats</h2>
+  <header class="coding-stats-header" data-reveal>
+    <div>
+      <p>Proof in the commits</p>
+      <h2 class="font-bold text-white">Coding Stats</h2>
+    </div>
+    <span>Live activity · updated securely</span>
+  </header>
 
-      <div data-reveal class="glass-card ambient-border-glow p-8 w-full">
-        <h3
-          class="text-xl font-bold mb-6 text-white text-center uppercase tracking-wider"
-        >
-          LeetCode Progress
-        </h3>
-        <LeetCodeStats client:visible />
-      </div>
-
-      <div
-        data-reveal class="glass-card ambient-border-glow p-8 w-full flex flex-col items-center justify-center"
-      >
-        <h3 class="text-xl font-bold mb-4 text-white uppercase tracking-wider">
-          GitHub Activity
-        </h3>
-        <div
-          class="w-full h-32 flex items-center justify-center bg-slate-900/50 rounded-lg border border-slate-700/50 overflow-hidden relative"
-        >
-          {/* Placeholder for actual Github Heatmap */}
-          <div
-            class="absolute inset-0 bg-[url('https://ghchart.rshah.org/00ff66/your-github-username')] bg-center bg-no-repeat bg-contain opacity-70 filter hue-rotate-15"
-          >
-          </div>
-          <p
-            class="font-mono text-slate-500 z-10 bg-dark-slate/80 px-4 py-2 rounded"
-          >
-            ghchart heatmap here
-          </p>
+  <div class="coding-stats-layout">
+    <section class="stats-card github-stats-card" aria-labelledby="github-activity-heading" data-reveal>
+      <div class="stats-card-heading">
+        <div>
+          <span>GitHub</span>
+          <h3 id="github-activity-heading">Contribution Activity</h3>
         </div>
+        <a href="https://github.com/saurabhshukla121" target="_blank" rel="noreferrer">
+          @saurabhshukla121 <span aria-hidden="true">↗</span>
+        </a>
       </div>
-    
+      <GithubHeatmap client:visible />
+    </section>
+
+    <section class="stats-card leetcode-stats-card" aria-labelledby="leetcode-progress-heading" data-reveal>
+      <div class="stats-card-heading">
+        <div>
+          <span>LeetCode</span>
+          <h3 id="leetcode-progress-heading">Problem-solving Progress</h3>
+        </div>
+        <span class="stats-integration-note">Integration retained</span>
+      </div>
+      <LeetCodeStats client:visible />
+    </section>
+  </div>
 </SectionPanel>

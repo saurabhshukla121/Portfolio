@@ -12,6 +12,7 @@
     "astro": "astro"
   },
   "dependencies": {
+    "@astrojs/cloudflare": "^14.3.1",
     "@astrojs/react": "^6.0.5",
     "@react-spring/three": "^10.1.2",
     "@react-three/drei": "^10.7.8",
