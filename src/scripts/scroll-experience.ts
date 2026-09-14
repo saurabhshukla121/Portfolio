@@ -164,6 +164,8 @@ export function initScrollExperience() {
     }
     if (!current || current.id === active) return;
     active = current.id;
+    document.documentElement.dataset.activeSection = active;
+    window.dispatchEvent(new CustomEvent('portfolio-section-change', { detail: { id: active } }));
     links.forEach(link => {
       if (link.dataset.sectionLink === active) link.setAttribute('aria-current', 'location');
       else link.removeAttribute('aria-current');

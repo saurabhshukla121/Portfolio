@@ -7,6 +7,7 @@ import React, { useEffect, useRef } from 'react';
 export default function TextDisintegration({ children }: { children: React.ReactNode }) {
   const containerRef = useRef<HTMLDivElement>(null);
   const particles = useRef<any[]>([]);
+  const particleContainerRef = useRef<HTMLDivElement | null>(null);
   const activeWords = useRef<HTMLElement[]>([]);
   const avatarData = useRef({ x: -9999, y: -9999, radius: 0 });
 
@@ -74,17 +75,28 @@ export default function TextDisintegration({ children }: { children: React.React
     activeWords.current = Array.from(containerRef.current.querySelectorAll('.disintegrate-word'));
   }, []);
 
-  // 2. Global Particle Container
+  // 2. Hero-scoped particle container
   useEffect(() => {
-    if (!document.getElementById('obsidian-particles')) {
-      const container = document.createElement('div');
-      container.id = 'obsidian-particles';
-      container.style.position = 'fixed';
-      container.style.inset = '0';
-      container.style.pointerEvents = 'none';
-      container.style.zIndex = '50';
-      document.body.appendChild(container);
-    }
+    const heroStage = containerRef.current?.closest<HTMLElement>('.hero-stage');
+    if (!heroStage) return;
+
+    // Remove a container left behind by hot reload or an older implementation.
+    document.getElementById('obsidian-particles')?.remove();
+    const container = document.createElement('div');
+    container.id = 'obsidian-particles';
+    container.setAttribute('aria-hidden', 'true');
+    container.style.position = 'absolute';
+    container.style.inset = '0';
+    container.style.overflow = 'clip';
+    container.style.pointerEvents = 'none';
+    container.style.zIndex = '4';
+    heroStage.appendChild(container);
+    particleContainerRef.current = container;
+
+    return () => {
+      container.remove();
+      if (particleContainerRef.current === container) particleContainerRef.current = null;
+    };
   }, []);
 
   // 3. Avatar Tracker
@@ -100,6 +112,8 @@ export default function TextDisintegration({ children }: { children: React.React
   useEffect(() => {
     let animationFrameId = 0;
     let visible = true;
+    let heroActive = !document.documentElement.dataset.activeSection
+      || document.documentElement.dataset.activeSection === 'hero';
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
     
     // Tunable Constants
@@ -109,12 +123,13 @@ export default function TextDisintegration({ children }: { children: React.React
     const CONTACT_OPACITY_MIN = 0.25;
 
     const updateParticles = () => {
-      if (!visible || document.hidden || motion.matches) { animationFrameId = 0; return; }
+      if (!visible || !heroActive || document.hidden || motion.matches) { animationFrameId = 0; return; }
       const { x: ax, y: ay, radius: ar } = avatarData.current;
-      const particleContainer = document.getElementById('obsidian-particles');
+      const particleContainer = particleContainerRef.current;
 
       // 4a. Check Word Contacts & Emit Particles
       if (particleContainer && activeWords.current.length > 0) {
+        const particleBounds = particleContainer.getBoundingClientRect();
         activeWords.current.forEach(word => {
           const rect = word.getBoundingClientRect();
           const cx = rect.left + rect.width / 2;
@@ -153,14 +168,16 @@ export default function TextDisintegration({ children }: { children: React.React
               for (let i = 0; i < PARTICLES_PER_FRAME; i++) {
                 const p = document.createElement('div');
                 p.style.position = 'absolute';
+                p.style.top = '0';
+                p.style.left = '0';
                 p.style.width = `${Math.random() * 2 + 3}px`; // 3-5px
                 p.style.height = p.style.width;
                 p.style.backgroundColor = color;
                 p.style.willChange = 'transform, opacity';
                 
                 // Spawn within word bounds
-                const px = rect.left + Math.random() * rect.width;
-                const py = rect.top + Math.random() * rect.height;
+                const px = rect.left - particleBounds.left + Math.random() * rect.width;
+                const py = rect.top - particleBounds.top + Math.random() * rect.height;
                 
                 // Velocity: collisionNormal * speed + perpendicular jitter
                 const jitterX = (Math.random() - 0.5) * 3;
@@ -229,7 +246,7 @@ export default function TextDisintegration({ children }: { children: React.React
     const syncActivity = () => {
       cancelAnimationFrame(animationFrameId);
       animationFrameId = 0;
-      if (visible && !document.hidden && !motion.matches) updateParticles();
+      if (visible && heroActive && !document.hidden && !motion.matches) updateParticles();
       else {
         particles.current.forEach(p => p.el.remove());
         particles.current = [];
@@ -240,16 +257,23 @@ export default function TextDisintegration({ children }: { children: React.React
         });
       }
     };
+    const handleSectionChange = (event: Event) => {
+      const detail = (event as CustomEvent<{ id?: string }>).detail;
+      heroActive = detail?.id === 'hero';
+      syncActivity();
+    };
     const observer = new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; syncActivity(); });
     if (containerRef.current) observer.observe(containerRef.current);
     document.addEventListener('visibilitychange', syncActivity);
     motion.addEventListener('change', syncActivity);
+    window.addEventListener('portfolio-section-change', handleSectionChange);
     syncActivity();
     return () => {
       cancelAnimationFrame(animationFrameId);
       observer.disconnect();
       document.removeEventListener('visibilitychange', syncActivity);
       motion.removeEventListener('change', syncActivity);
+      window.removeEventListener('portfolio-section-change', handleSectionChange);
       particles.current.forEach(p => p.el.remove());
       particles.current = [];
     };
