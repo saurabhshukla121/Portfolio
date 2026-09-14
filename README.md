@@ -83,3 +83,25 @@ curl -H "X-Refresh-Secret: your-secret" "https://your-site.example/api/leetcode-
 later, deploy a compatible self-hosted instance and update this environment variable;
 the API response and frontend component need no code changes. No LeetCode credentials,
 cookies, or session data are used.
+
+## Contact form
+
+The Contact section is a React island that validates submissions in the browser and
+sends them through EmailJS. Copy `.env.example` to `.env` for local development. In
+Cloudflare Pages, add these build-time environment variables for both Preview and
+Production, then redeploy so Astro can include them in the client bundle:
+
+```text
+PUBLIC_EMAILJS_SERVICE_ID=service_6uy6lf9
+PUBLIC_EMAILJS_TEMPLATE_ID=template_1kzr7ad
+PUBLIC_EMAILJS_PUBLIC_KEY=bMVvQRyJUceozaVWW
+```
+
+The EmailJS template must accept `name`, `email`, `reason`, `custom_reason`, `message`,
+`submitted_at`, and `to_email`. Set the template recipient to
+`saurabh022000@gmail.com`; do not accept a recipient address from an untrusted form
+field. The public key is designed for browser use, while account credentials and mail
+service secrets remain inside EmailJS.
+
+The scheduling action opens the existing 30-minute Calendly page in a new tab, so the
+site does not load an additional global scheduling script.

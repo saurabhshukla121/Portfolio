@@ -3,3 +3,8 @@ GITHUB_TOKEN=
 
 LEETCODE_API_BASE_URL=https://alfa-leetcode-api.onrender.com
 LEETCODE_REFRESH_SECRET=
+
+# Keep these aligned with the PUBLIC_ values used by the Astro build.
+PUBLIC_EMAILJS_SERVICE_ID=
+PUBLIC_EMAILJS_TEMPLATE_ID=
+PUBLIC_EMAILJS_PUBLIC_KEY=

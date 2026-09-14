@@ -128,14 +128,6 @@ export function initScrollExperience() {
           } });
       });
     });
-    if (desktop) {
-      gsap.fromTo('.contact-orbit', { scale: 0.25, opacity: 0 }, {
-        scale: 1, opacity: 1, ease: 'none', scrollTrigger: {
-          trigger: '#contact', start: 'top bottom', end: 'top 15%', scrub: 0.5,
-        },
-      });
-    }
-
     return () => {
       experienceResizeObserver?.disconnect();
       window.clearTimeout(experienceRefreshTimer);
