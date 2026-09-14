@@ -1,6 +1,7 @@
 ---
 import HeroAvatar from "../HeroAvatar";
 import TextDisintegration from "../TextDisintegration";
+import { FiDownload } from "react-icons/fi";
 ---
 <section id="hero" data-section data-label="Hero" aria-label="Hero" tabindex="-1" class="hero-section">
   <div class="hero-stage">
@@ -47,10 +48,14 @@ import TextDisintegration from "../TextDisintegration";
           class="pt-4 flex items-center justify-center lg:justify-start gap-4"
         >
           <a
-            href="#projects"
+            href="https://drive.google.com/file/d/14lPuokOlX5BkI2oODY1SjNh1UeAhyK-G/view?usp=sharing"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Download CV from Google Drive"
             class="inline-flex items-center justify-center gap-2 bg-white text-dark-slate px-8 py-4 rounded-md font-bold uppercase tracking-wider hover:bg-slate-200 transition-colors shadow-[0_0_20px_rgba(255,255,255,0.2)]"
           >
-            View Work
+            <span>View CV</span>
+            <FiDownload aria-hidden="true" />
           </a>
           <a
             href="#contact"
