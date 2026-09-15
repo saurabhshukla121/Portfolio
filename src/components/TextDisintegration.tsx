@@ -129,8 +129,6 @@ export default function TextDisintegration({ children }: { children: React.React
     const EMISSION_SPEED = 4.0;
     const PARTICLES_PER_FRAME = 2;
     const PARTICLE_DAMPING = 0.96;
-    const CONTACT_OPACITY_MIN = 0.25;
-
     const updateParticles = () => {
       if (!visible || !heroActive || document.hidden || motion.matches) { animationFrameId = 0; return; }
       const { x: ax, y: ay, radius: ar } = avatarData.current;

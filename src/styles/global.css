@@ -115,7 +115,7 @@ select:focus-visible {
 }
 
 /* One document, seven scenes. Native flow is also the no-JavaScript fallback. */
-html { scroll-padding-top: 0; }
+html { color-scheme: dark; scroll-padding-top: 0; }
 .hero-section, .section-panel { position: relative; outline: none; }
 .hero-stage {
   position: relative;

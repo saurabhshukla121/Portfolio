@@ -26,7 +26,7 @@ function Loader() {
       <div className="text-slate-300 font-mono text-sm mb-4">Initializing Holographic Core...</div>
       <div className="w-48 h-1 bg-slate-800 rounded-full overflow-hidden">
         <div 
-          className="h-full bg-white transition-all duration-300 ease-out shadow-[0_0_10px_rgba(255,255,255,0.5)]"
+          className="h-full bg-white transition-[width] duration-300 ease-out shadow-[0_0_10px_rgba(255,255,255,0.5)]"
           style={{ width: `${progress}%` }}
         />
       </div>

@@ -114,6 +114,8 @@ function BadgeIcon({ badge }: { badge: LeetcodeBadge }) {
           <img
             src={badge.icon}
             alt=""
+            width={64}
+            height={64}
             loading="lazy"
             referrerPolicy="no-referrer"
             onError={event => { event.currentTarget.hidden = true; }}
@@ -234,7 +236,7 @@ export default function LeetCodeStats() {
                 <div className="leetcode-guardian" title="Guardian marks elite contest performance on LeetCode.">
                   <div className="leetcode-guardian-art" aria-hidden="true">
                     <span>✦</span>
-                    {data.badges.guardian.icon && <img src={data.badges.guardian.icon} alt="" loading="lazy" referrerPolicy="no-referrer" onError={event => { event.currentTarget.hidden = true; }} />}
+                    {data.badges.guardian.icon && <img src={data.badges.guardian.icon} alt="" width={96} height={96} loading="lazy" referrerPolicy="no-referrer" onError={event => { event.currentTarget.hidden = true; }} />}
                   </div>
                   <div><span>Flagship badge</span><strong>Guardian</strong><small>{data.badges.guardian.earnedDate ? `Earned ${data.badges.guardian.earnedDate}` : 'Earned'}</small></div>
                 </div>

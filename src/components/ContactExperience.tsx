@@ -75,20 +75,8 @@ function FieldError({ id, message }: { id: string; message?: string }) {
 }
 
 async function copyText(value: string) {
-  if (navigator.clipboard?.writeText) {
-    await navigator.clipboard.writeText(value);
-    return;
-  }
-
-  const input = document.createElement("textarea");
-  input.value = value;
-  input.setAttribute("readonly", "");
-  input.style.position = "fixed";
-  input.style.opacity = "0";
-  document.body.appendChild(input);
-  input.select();
-  document.execCommand("copy");
-  input.remove();
+  if (!navigator.clipboard?.writeText) throw new Error("Clipboard API unavailable");
+  await navigator.clipboard.writeText(value);
 }
 
 export default function ContactExperience() {
@@ -100,7 +88,7 @@ export default function ContactExperience() {
     handleSubmit,
     reset,
     resetField,
-    formState: { errors, isSubmitting, isValid },
+    formState: { errors, isSubmitting },
   } = useForm<ContactFormValues>({
     mode: "onTouched",
     reValidateMode: "onChange",
@@ -344,9 +332,9 @@ export default function ContactExperience() {
                 <FieldError id="contact-message-error" message={errors.message?.message} />
               </div>
 
-              <button className="contact-submit" type="submit" disabled={!isValid || isSubmitting} aria-busy={isSubmitting}>
+              <button className="contact-submit" type="submit" disabled={isSubmitting} aria-busy={isSubmitting}>
                 <FiSend aria-hidden="true" />
-                {isSubmitting ? "SENDING..." : "SEND TRANSMISSION"}
+                {isSubmitting ? "SENDING…" : "SEND TRANSMISSION"}
               </button>
             </div>
           </div>

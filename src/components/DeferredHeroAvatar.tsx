@@ -14,7 +14,7 @@ export default function DeferredHeroAvatar() {
       if ('requestIdleCallback' in window) {
         idleId = window.requestIdleCallback(() => setReady(true), { timeout: 2000 });
       } else {
-        timeoutId = window.setTimeout(() => setReady(true), 0);
+        timeoutId = globalThis.setTimeout(() => setReady(true), 0);
       }
     };
 
@@ -24,7 +24,7 @@ export default function DeferredHeroAvatar() {
     return () => {
       window.removeEventListener('load', activate);
       if (idleId !== undefined) window.cancelIdleCallback(idleId);
-      if (timeoutId !== undefined) window.clearTimeout(timeoutId);
+      if (timeoutId !== undefined) globalThis.clearTimeout(timeoutId);
     };
   }, []);
 

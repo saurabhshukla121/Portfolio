@@ -71,6 +71,8 @@ The default development address is [http://localhost:4321](http://localhost:4321
 | `npm run astro -- dev status` | Inspect server status |
 | `npm run astro -- dev logs` | Read server logs |
 | `npm run astro -- dev stop` | Stop the background server |
+| `npm run check` | Validate Astro components and TypeScript |
+| `npm run validate` | Run the source checker and production build |
 | `npm run build` | Generate the production build in `dist/` |
 | `npm run preview` | Preview the production build locally |
 
@@ -235,7 +237,7 @@ Framework references: [Astro components](https://docs.astro.build/en/basics/astr
 
 ## Verification and current limitations
 
-Run `npm run build` after implementation changes, then verify the affected interactions in the browser. There are no automated test or lint scripts configured in `package.json`.
+Run `npm run validate` after implementation changes, then verify the affected interactions in the browser. CI runs the same source check and production build for pushes and pull requests.
 
 Useful manual checks:
 

@@ -1,4 +1,4 @@
-import React, { forwardRef, useImperativeHandle, useState, useEffect, useMemo } from 'react';
+import { forwardRef, useImperativeHandle, useState, useEffect, useMemo, useRef } from 'react';
 import { useThree, useFrame } from '@react-three/fiber';
 import { EffectComposer, RenderPass, EffectPass, GlitchEffect as RawGlitch, ChromaticAberrationEffect as RawCA, GlitchMode, BlendFunction } from 'postprocessing';
 import * as THREE from 'three';
@@ -7,7 +7,7 @@ export interface GlitchEffectRef {
   triggerGlitch: (durationMs: number, intensity: 'light' | 'heavy') => void;
 }
 
-export const GlitchEffect = forwardRef<GlitchEffectRef>((props, ref) => {
+export const GlitchEffect = forwardRef<GlitchEffectRef>((_, ref) => {
   const { gl, scene, camera, size } = useThree();
   const [active, setActive] = useState(false);
   const [intensity, setIntensity] = useState<'light' | 'heavy'>('light');
@@ -16,17 +16,20 @@ export const GlitchEffect = forwardRef<GlitchEffectRef>((props, ref) => {
     const comp = new EffectComposer(gl, { multisampling: Math.min(4, gl.capabilities.maxSamples) });
     comp.addPass(new RenderPass(scene, camera));
 
+    const c = new RawCA({
+      offset: new THREE.Vector2(0, 0),
+      blendFunction: BlendFunction.NORMAL,
+      radialModulation: false,
+      modulationOffset: 0.15,
+    });
+
     const g = new RawGlitch({
+      chromaticAberrationOffset: c.offset,
       delay: new THREE.Vector2(0, 0),
       duration: new THREE.Vector2(0.1, 0.3),
       strength: new THREE.Vector2(0.1, 0.3),
-      mode: GlitchMode.DISABLED,
     });
-    
-    const c = new RawCA({
-      offset: new THREE.Vector2(0, 0),
-      blendFunction: BlendFunction.NORMAL
-    });
+    g.mode = GlitchMode.DISABLED;
 
     const pass1 = new EffectPass(camera, c);
     const pass2 = new EffectPass(camera, g);
@@ -35,6 +38,7 @@ export const GlitchEffect = forwardRef<GlitchEffectRef>((props, ref) => {
 
     return [comp, g, c];
   }, [gl, scene, camera]);
+  const timeoutRef = useRef<number | undefined>(undefined);
 
   useEffect(() => {
     composer.setSize(size.width, size.height);
@@ -45,24 +49,29 @@ export const GlitchEffect = forwardRef<GlitchEffectRef>((props, ref) => {
       setIntensity(mode);
       setActive(true);
       
-      if ((window as any).glitchTimeout) {
-        clearTimeout((window as any).glitchTimeout);
-      }
-      
-      (window as any).glitchTimeout = setTimeout(() => {
+      if (timeoutRef.current !== undefined) clearTimeout(timeoutRef.current);
+
+      timeoutRef.current = window.setTimeout(() => {
         setActive(false);
+        timeoutRef.current = undefined;
       }, durationMs);
     }
   }));
+
+  useEffect(() => () => {
+    if (timeoutRef.current !== undefined) clearTimeout(timeoutRef.current);
+  }, []);
 
   useEffect(() => {
     glitch.mode = active ? GlitchMode.CONSTANT_WILD : GlitchMode.DISABLED;
     if (active) {
       if (intensity === 'heavy') {
-        glitch.strength.set(0.3, 1.0);
+        glitch.minStrength = 0.3;
+        glitch.maxStrength = 1.0;
         ca.offset.set(0.02, 0.02);
       } else {
-        glitch.strength.set(0.1, 0.3);
+        glitch.minStrength = 0.1;
+        glitch.maxStrength = 0.3;
         ca.offset.set(0.005, 0.005);
       }
     } else {
