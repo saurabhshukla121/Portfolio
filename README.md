@@ -7,7 +7,7 @@ The page follows seven sections: **Hero → About → Tech Stack → Experience 
 ## Features
 
 - Draggable 3D avatar with momentum, boundary collisions, glitch effects, and an automatic return after 15 seconds of inactivity.
-- Hero text that disintegrates into particles when the avatar overlaps it and recovers when it moves away.
+- Hero text that disintegrates into particles when the avatar overlaps it and recovers when it moves away on desktop pointer devices; mobile visitors receive static server-rendered text without loading the effect.
 - Circular section reveals on larger screens, with a scroll-driven career timeline and section navigation.
 - Live GitHub contributions displayed as an interactive 3D heatmap, with a 2D fallback and an accessible data table.
 - LeetCode dashboard with solved counts, rankings, contest rating history, and badges.
@@ -94,7 +94,7 @@ For deployment, configure server secrets in Cloudflare and public EmailJS values
 
 ## Architecture
 
-Astro assembles a prerendered page at `/`. React components become interactive through Astro's island hydration directives: `client:idle` for hero components and `client:visible` for skills, statistics, project cards, and contact. The avatar and heatmap scene also use lazy imports to defer their larger modules.
+Astro assembles a prerendered page at `/`. React components become interactive through Astro's island hydration directives: `client:idle` for the hero avatar, `client:media` for desktop-only text disintegration, and `client:visible` for skills, statistics, project cards, and contact. The avatar and heatmap scene also use lazy imports to defer their larger modules.
 
 Both API routes set `prerender = false` and run on demand in the Cloudflare runtime. The project has no database, CMS, authentication layer, or separate backend service. Sessions are disabled in the Astro configuration.
 
