@@ -74,7 +74,8 @@ The default development address is [http://localhost:4321](http://localhost:4321
 | `npm run check` | Validate Astro components and TypeScript |
 | `npm run validate` | Run the source checker and production build |
 | `npm run build` | Generate the production build in `dist/` |
-| `npm run preview` | Preview the production build locally |
+| `npm run preview` | Build and preview through the local Cloudflare runtime |
+| `npm run deploy` | Validate, build, and deploy the Worker with Wrangler |
 
 ## Environment variables
 
@@ -229,9 +230,16 @@ Keep section IDs aligned with the scroll controller and CSS selectors when chang
 
 ## Build and deployment
 
-Run `npm run build` to generate `dist/`. The project is configured for Cloudflare through `@astrojs/cloudflare`; deploy the generated application using a compatible Cloudflare workflow so both API routes can execute. A static-file-only host will not provide these live endpoints.
+Run `npm run build` to generate `dist/`. The project is configured for Cloudflare Workers through `@astrojs/cloudflare` and the committed `wrangler.jsonc`. A static-file-only host will not provide the live API routes.
 
-Configure public EmailJS variables before building, and server runtime variables in the target Cloudflare environment. The repository does not currently define an npm deployment command.
+Configure the public EmailJS variables before building. Add the server-only values as encrypted Worker secrets before the first deployment:
+
+```sh
+npx wrangler secret put GITHUB_TOKEN
+npx wrangler secret put LEETCODE_REFRESH_SECRET
+```
+
+Deploy with `npm run deploy`. Wrangler uses `eminent-eclipse` as the Worker name, serves the Astro build through the `ASSETS` binding, and persists Worker logs through Cloudflare observability. `LEETCODE_API_BASE_URL` remains optional because the application includes a default upstream.
 
 Framework references: [Astro components](https://docs.astro.build/en/basics/astro-components/), [React and other framework components](https://docs.astro.build/en/guides/framework-components/), and [routing](https://docs.astro.build/en/guides/routing/).
 
