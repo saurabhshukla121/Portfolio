@@ -14,7 +14,16 @@ export default function TextDisintegration({ children }: { children: React.React
   // 1. Wrap words in targetable spans on mount
   useEffect(() => {
     if (!containerRef.current) return;
-    
+
+    const serverRenderedWords = Array.from(
+      containerRef.current.querySelectorAll<HTMLElement>('.disintegrate-word')
+    );
+    if (serverRenderedWords.length > 0) {
+      activeWords.current = serverRenderedWords;
+      containerRef.current.dataset.wrapped = 'true';
+      return;
+    }
+
     if (containerRef.current.dataset.wrapped) return;
     containerRef.current.dataset.wrapped = 'true';
 

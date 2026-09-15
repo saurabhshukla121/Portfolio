@@ -1,6 +1,7 @@
 ---
-import HeroAvatar from "../HeroAvatar";
+import DeferredHeroAvatar from "../DeferredHeroAvatar";
 import TextDisintegration from "../TextDisintegration";
+import DisintegrationWords from "../DisintegrationWords.astro";
 import { FiDownload } from "react-icons/fi";
 ---
 <section id="hero" data-section data-label="Hero" aria-label="Hero" tabindex="-1" class="hero-section">
@@ -32,17 +33,16 @@ import { FiDownload } from "react-icons/fi";
       class="hero-content grid grid-cols-1 lg:grid-cols-2 gap-12 items-center relative z-10 pointer-events-none"
     >
       <!-- Left Half: Text Content (Server-Side Rendered instantly, wrapped in React Island for effects) -->
-      <div class="hero-copy"><TextDisintegration client:load>
+      <div class="hero-copy"><TextDisintegration client:idle>
         <h1 class="hero-title font-extrabold text-white">
-          <span class="hero-greeting">Hello there!</span>
+          <span class="hero-greeting"><DisintegrationWords text="Hello there!" /></span>
           <span class="hero-identity">
-            <span class="hero-intro">I'm</span>
-            <span class="hero-name ambient-text-glow">Saurabh Shukla</span>
+            <span class="hero-intro"><DisintegrationWords text="I'm" /></span>
+            <span class="hero-name ambient-text-glow"><DisintegrationWords text="Saurabh Shukla" /></span>
           </span>
         </h1>
         <p class="text-xl lg:text-2xl text-slate-400 font-mono">
-          I build high-throughput systems with first-principles thinking, strong
-          algorithmic foundations, and careful tradeoff analysis.
+          <DisintegrationWords text="I build high-throughput systems with first-principles thinking, strong algorithmic foundations, and careful tradeoff analysis." />
         </p>
         <div
           class="pt-4 flex items-center justify-center lg:justify-start gap-4"
@@ -52,14 +52,18 @@ import { FiDownload } from "react-icons/fi";
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Download CV from Google Drive"
-            class="inline-flex items-center justify-center gap-2 bg-white text-dark-slate px-8 py-4 rounded-md font-bold uppercase tracking-wider hover:bg-slate-200 transition-colors shadow-[0_0_20px_rgba(255,255,255,0.2)]"
+            class="disintegrate-word inline-flex items-center justify-center gap-2 bg-white text-dark-slate px-8 py-4 rounded-md font-bold uppercase tracking-wider hover:bg-slate-200 transition-colors shadow-[0_0_20px_rgba(255,255,255,0.2)]"
+            data-opacity="1"
+            data-scale="1"
           >
             <span>View CV</span>
             <FiDownload aria-hidden="true" />
           </a>
           <a
             href="#contact"
-            class="border border-slate-600 px-8 py-3 rounded-md font-bold uppercase tracking-wider hover:border-white hover:text-white transition-colors"
+            class="disintegrate-word inline-block border border-slate-600 px-8 py-3 rounded-md font-bold uppercase tracking-wider hover:border-white hover:text-white transition-colors"
+            data-opacity="1"
+            data-scale="1"
           >
             Contact
           </a>
@@ -72,30 +76,30 @@ import { FiDownload } from "react-icons/fi";
             <div
               class="text-xs font-mono text-slate-500 uppercase tracking-[0.15em] mb-2"
             >
-              Experience
+              <DisintegrationWords text="Experience" />
             </div>
-            <div class="text-xl font-semibold text-slate-200">3 years</div>
+            <div class="text-xl font-semibold text-slate-200"><DisintegrationWords text="3 years" /></div>
           </div>
           <div>
             <div
               class="text-xs font-mono text-slate-500 uppercase tracking-[0.15em] mb-2"
             >
-              Focus
+              <DisintegrationWords text="Focus" />
             </div>
             <div
               class="text-lg sm:text-xl font-semibold text-slate-200 flex flex-col gap-y-1"
             >
               <div class="flex items-center gap-x-3">
-                <span>Java</span>
-                <span class="text-slate-600">&middot;</span>
-                <span>Distributed Systems</span>
+                <span><DisintegrationWords text="Java" /></span>
+                <span class="text-slate-600"><DisintegrationWords text="·" /></span>
+                <span><DisintegrationWords text="Distributed Systems" /></span>
               </div>
               <div class="flex items-center gap-x-3">
-                <span>Agentic AI</span>
-                <span class="text-slate-600">&middot;</span>
-                <span>Javascript</span>
-                <span class="text-slate-600">&middot;</span>
-                <span>AWS</span>
+                <span><DisintegrationWords text="Agentic AI" /></span>
+                <span class="text-slate-600"><DisintegrationWords text="·" /></span>
+                <span><DisintegrationWords text="Javascript" /></span>
+                <span class="text-slate-600"><DisintegrationWords text="·" /></span>
+                <span><DisintegrationWords text="AWS" /></span>
               </div>
             </div>
           </div>
@@ -110,7 +114,7 @@ import { FiDownload } from "react-icons/fi";
     </div>
 
     <!-- 3D Avatar (Lazy loaded React Island, full width bounds) -->
-    <div class="hero-avatar-stage"><HeroAvatar client:only="react" /></div>
+    <div class="hero-avatar-stage"><DeferredHeroAvatar client:idle /></div>
   <a class="hero-scroll-cue" href="#about"><span>Scroll to explore</span><span aria-hidden="true">↓</span></a>
 </div>
 </section>

@@ -1,0 +1,12 @@
+---
+interface Props {
+  text: string;
+}
+
+const { text } = Astro.props;
+const parts = text.split(/(\s+)/);
+---
+{parts.map((part) => part.trim()
+  ? <span class="disintegrate-word" data-opacity="1" data-scale="1">{part}</span>
+  : part
+)}

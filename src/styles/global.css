@@ -6,8 +6,11 @@
   --color-dark-slate: #050508;
   --color-glass: rgba(10, 10, 12, 0.85); /* Highly opaque dark background for sections */
   --color-glass-border: rgba(255, 255, 255, 0.08); /* Crisp subtle border */
-  --font-sans: 'Outfit', sans-serif;
-  --font-mono: 'Fira Code', monospace;
+}
+
+@theme inline {
+  --font-sans: var(--font-outfit);
+  --font-mono: var(--font-fira-code);
 }
 
 @layer utilities {
@@ -129,6 +132,8 @@ html { scroll-padding-top: 0; }
 .hero-copy { pointer-events: none; }
 .hero-copy #hero-text-container { pointer-events: none; }
 .hero-copy a { pointer-events: auto; }
+.disintegrate-word { transform-origin: center; }
+span.disintegrate-word { display: inline-block; }
 .hero-copy:focus-within { opacity: 1 !important; transform: none !important; }
 .hero-copy h1 { font-size: clamp(3rem, 4.6vw, 5rem); }
 .hero-title {
